@@ -16,8 +16,8 @@ const PAGES = [
 
 /**
  * The main nav. `NavLink` marks the current page with `aria-current="page"`, which screen
- * readers announce and index.css underlines. Only Home matches exactly (`end`), so a strike's
- * page under /record still marks The Record. On a phone the list scrolls sideways. The nav is
+ * readers announce and index.css underlines in the bar's gold. Only Home matches exactly
+ * (`end`), so a strike's page under /record still marks The Record. On a phone the list scrolls sideways. The nav is
  * `relative` so each link's `offsetLeft` is measured from the list's own start.
  */
 export function Nav({ className = "" }: { className?: string }) {
@@ -48,13 +48,13 @@ export function Nav({ className = "" }: { className?: string }) {
   return (
     <nav ref={navRef} aria-label="Main" className={`relative overflow-x-auto ${className}`}>
       {/* The padding leaves room for the focus ring, which the scroll box would otherwise clip. */}
-      <ul className="flex gap-5 p-1 whitespace-nowrap lg:gap-7">
+      <ul className="flex gap-6 p-1 whitespace-nowrap">
         {PAGES.map((page) => (
           <li key={page.to}>
             <NavLink
               to={page.to}
               end={page.to === "/"}
-              className="nav-link relative inline-block py-2 font-display text-xs font-semibold tracking-[0.12em] text-muted uppercase hover:text-text aria-[current=page]:text-text"
+              className="nav-link relative inline-block py-2 text-[15px] font-medium text-on-bar"
             >
               {page.label}
             </NavLink>

@@ -9,7 +9,7 @@ export function tabTitle(title: string): string {
 }
 
 /**
- * The heading every page opens with: a serif title, one plain sentence under it saying what
+ * The heading every page opens with: a bold Inter Tight title, one plain sentence under it saying what
  * the page is, and the tab title. The title is set on `document.title`, which keeps the one
  * `<title>` in index.html (React 19's `<title>` element would add a second one to `<head>`).
  */
@@ -20,7 +20,7 @@ export function PageHeading({ title, line }: { title: string; line: string }) {
 
   return (
     <div className="mb-8">
-      <h1 className="font-serif text-4xl font-semibold tracking-tight text-balance">{title}</h1>
+      <h1 className="font-display text-4xl font-bold tracking-tight text-balance">{title}</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted">{line}</p>
     </div>
   );

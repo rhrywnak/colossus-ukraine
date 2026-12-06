@@ -24,7 +24,9 @@ export function Layout() {
     <div className="flex min-h-screen flex-col bg-page text-text">
       <a
         href="#content"
-        className="sr-only z-40 rounded-md bg-card px-4 py-2 text-text focus:not-sr-only focus:absolute focus:top-3 focus:left-4"
+        // It appears over the graphite bar, so its focus ring takes the bar's gold, as the
+        // header's own links do.
+        className="sr-only z-40 rounded-md bg-card px-4 py-2 text-text [--accent:var(--bar-accent)] focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:px-4 focus:py-2"
       >
         Skip to the content
       </a>

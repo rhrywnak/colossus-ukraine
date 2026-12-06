@@ -41,3 +41,15 @@ dark. Tailwind's `@theme inline` turns them into classes (`bg-page`, `text-muted
 writes `text-muted` and the right colour follows from the class on `<html>`. Nobody has to
 remember a `dark:` partner for every colour, and `contrast.test.ts` can check every pair in
 both themes from this one file.
+
+## Why the look changed
+
+R1 was first built to a design written in words: "a one-row header, capitals with wide letter
+spacing, a near-black dark mode". Built exactly as written, it looked weak. Nothing was wrong
+in the code; the description just did not match what Roman had in mind. So instead of arguing
+over adjectives, a temporary page (`/design-preview`, on its own branch) put three real headers
+and two dark greys side by side, with the real fonts, routes and theme switch. Roman chose by
+looking: option C's graphite bar with the flag, Inter Tight headings, and the Graphite palette.
+The preview cost an afternoon and was then thrown away. A cheap, disposable page you can look
+at settles a visual choice faster than any description can. Because the colours are tokens
+(`index.css`), applying the choice changed a few values and three components, not every page.

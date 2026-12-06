@@ -36,7 +36,7 @@ export function ThemeSwitch({ root = document.documentElement, storage = browser
       type="button"
       onClick={toggle}
       aria-label={`${label} mode`}
-      className="shrink-0 rounded-md border border-hairline bg-card px-3 py-1.5 text-xs font-medium text-text hover:bg-subtle"
+      className="shrink-0 rounded-md border border-white/25 px-3 py-1.5 text-xs font-medium text-on-bar hover:bg-white/10"
     >
       {label}
     </button>

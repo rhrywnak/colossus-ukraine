@@ -4,7 +4,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * The Living Ledger's colours, from the v6 mockup: "Editorial" light and "Forensic" dark.
+ * The Living Ledger's colours: "Editorial" light from the v6 mockup, and "Graphite" dark,
+ * chosen on the R1 design preview.
  * Each colour is a named token that changes with the theme, so components write `bg-page` or
  * `text-muted` and never a raw hex value or a `dark:` pair. contrast.test.ts reads these three
  * blocks and checks every text colour against its background in both themes.
@@ -24,36 +25,49 @@
   --loss: #991b1b;
   --banner-bg: #fef3c7;
   --banner-text: #78350f;
+  /* The header bar: graphite in both themes, with white text and a gold accent on it. */
+  --bar: #1f2328;
+  --bar-edge: transparent;
+  --on-bar: #ffffff;
+  --bar-accent: #ffd700;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --page: #0b0e14;
-    --card: #121722;
-    --subtle: #171e2c;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --hairline: rgb(255 255 255 / 0.1);
+    --page: #1e2126;
+    --card: #262a31;
+    --subtle: #2d323a;
+    --text: #e6e8eb;
+    --muted: #a3a9b3;
+    --hairline: rgb(255 255 255 / 0.12);
     --accent: #ffd700;
     --loss: #f87171;
     --banner-bg: #3b2a06;
     --banner-text: #fde68a;
+    --bar: #15181c;
+    --bar-edge: rgb(255 255 255 / 0.08);
+    --on-bar: #ffffff;
+    --bar-accent: #ffd700;
     color-scheme: dark;
   }
 }
 
 :root.dark {
-  --page: #0b0e14;
-  --card: #121722;
-  --subtle: #171e2c;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --hairline: rgb(255 255 255 / 0.1);
+  --page: #1e2126;
+  --card: #262a31;
+  --subtle: #2d323a;
+  --text: #e6e8eb;
+  --muted: #a3a9b3;
+  --hairline: rgb(255 255 255 / 0.12);
   --accent: #ffd700;
   --loss: #f87171;
   --banner-bg: #3b2a06;
   --banner-text: #fde68a;
+  --bar: #15181c;
+  --bar-edge: rgb(255 255 255 / 0.08);
+  --on-bar: #ffffff;
+  --bar-accent: #ffd700;
   color-scheme: dark;
 }
 
@@ -69,16 +83,19 @@
   --color-loss: var(--loss);
   --color-banner-bg: var(--banner-bg);
   --color-banner-text: var(--banner-text);
+  --color-bar: var(--bar);
+  --color-bar-edge: var(--bar-edge);
+  --color-on-bar: var(--on-bar);
+  --color-bar-accent: var(--bar-accent);
 }
 
-/* The flag's colours do not change with the theme: the top stripe and the mark. */
+/* The flag's colours do not change with the theme: the flag mark in the header. */
 @theme {
   --color-flag-blue: #0057b7;
   --color-flag-gold: #ffd700;
   /* Self-hosted by @fontsource (imported in main.tsx): no reader's visit reaches a font CDN. */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, sans-serif;
-  --font-serif: "Source Serif 4 Variable", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
@@ -109,13 +126,23 @@
   }
 }
 
-/* The current page in the nav: a short 2 px underline in the accent, not a filled button. */
-.nav-link[aria-current="page"]::after {
+/*
+ * The current page in the nav: a 2 px underline in the bar's gold, not a filled button. Other
+ * links show a faint white one on hover.
+ */
+.nav-link::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0.125rem;
   height: 2px;
-  background-color: var(--accent);
+}
+
+.nav-link:hover::after {
+  background-color: rgb(255 255 255 / 0.4);
+}
+
+.nav-link[aria-current="page"]::after {
+  background-color: var(--bar-accent);
 }

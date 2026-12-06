@@ -41,6 +41,10 @@ const PAIRS: [string, string, number][] = [
   ["loss", "page", 4.5],
   ["banner-text", "banner-bg", 4.5],
   ["accent", "card", 3],
+  // The header bar: wordmark, nav and switch text, then the current-page underline and the
+  // focus ring, which use the bar's gold in both themes.
+  ["on-bar", "bar", 4.5],
+  ["bar-accent", "bar", 3],
 ];
 
 const THEMES = { light: block(":root"), dark: block(":root.dark") };
