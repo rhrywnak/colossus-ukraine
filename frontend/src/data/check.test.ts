@@ -49,13 +49,13 @@ describe("checkStrike", () => {
 });
 
 describe("checkCounter", () => {
-  const figure = { value: 1000, unit: "people" };
+  const figure = 1000;
   const source = { name: "Example Office", url: "https://example.org/c" };
   const base = { key: "k", label: "A counter", link: "/record", sample: true };
 
   it("reads a counter with its figure, source and date", () => {
     const counter = checkCounter({ ...base, figure, source, asOf: "2026-11-30" });
-    expect(counter.figure).toEqual(figure);
+    expect(counter.figure).toBe(1000);
     expect(counter.source).toEqual(source);
   });
 
@@ -68,7 +68,8 @@ describe("checkCounter", () => {
     [{ figure, source }, "asOf is missing"],
     [{ source }, "source is given without a figure"],
     [{ asOf: "2026-11-30" }, "asOf is given without a figure"],
-    [{ second: figure }, "second is given without a figure"],
+    [{ second: { value: 10, unit: "returned" } }, "second is given without a figure"],
+    [{ figure: { value: 1000 }, source, asOf: "2026-11-30" }, "figure is not a whole number"],
   ])("never lets a figure through without its source and date: %o", (change, message) => {
     expect(() => checkCounter({ ...base, ...change })).toThrow(`counter k: ${message}`);
   });

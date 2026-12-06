@@ -20,9 +20,13 @@ export function HumanCost({ load = loadCounters }: { load?: () => Promise<Counte
         isEmpty={(counters) => counters.length === 0}
       >
         {(counters) => (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          // Each card takes three rows (label, figure, footnote), shared across its row of cards
+          // by subgrid. The list has no row gap, since a gap would also open inside each card;
+          // the space between rows of cards is each item's bottom margin, and the list's negative
+          // margin takes back the last row's, so the section ends where the others do.
+          <ul className="-mb-4 grid gap-x-4 sm:grid-cols-2 lg:grid-cols-4">
             {counters.map((counter) => (
-              <li key={counter.key}>
+              <li key={counter.key} className="row-span-3 mb-4 grid grid-rows-subgrid gap-y-0">
                 <CounterCard counter={counter} />
               </li>
             ))}

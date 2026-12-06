@@ -20,7 +20,7 @@ export function PageHeading({ title, line }: { title: string; line: string }) {
 
   return (
     <div className="mb-8">
-      <h1 className="font-display text-4xl font-bold tracking-tight text-balance">{title}</h1>
+      <h1 className="font-display text-4xl leading-[1.1] font-bold tracking-[-0.01em] text-balance">{title}</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted">{line}</p>
     </div>
   );

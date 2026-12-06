@@ -3,10 +3,7 @@
     "key": "civilians",
     "label": "Total civilians killed and injured",
     "link": "/record",
-    "figure": {
-      "value": 40000,
-      "unit": "people"
-    },
+    "figure": 40000,
     "source": {
       "name": "Example Monitoring Office",
       "url": "https://example.org/counters/civilians"
@@ -18,10 +15,7 @@
     "key": "children",
     "label": "Children killed and injured",
     "link": "/record?filter=children",
-    "figure": {
-      "value": 2000,
-      "unit": "children"
-    },
+    "figure": 2000,
     "source": {
       "name": "Example Ombudsman Office",
       "url": "https://example.org/counters/children"
@@ -33,10 +27,7 @@
     "key": "children-deported",
     "label": "Children forcibly deported",
     "link": "/about",
-    "figure": {
-      "value": 10000,
-      "unit": "children"
-    },
+    "figure": 10000,
     "second": {
       "value": 1000,
       "unit": "returned"
@@ -64,10 +55,7 @@
     "key": "occupation",
     "label": "Civilians living under occupation",
     "link": "/about",
-    "figure": {
-      "value": 1000000,
-      "unit": "people"
-    },
+    "figure": 1000000,
     "source": {
       "name": "Example Statistics Office",
       "url": "https://example.org/counters/occupation"
@@ -79,10 +67,7 @@
     "key": "captives",
     "label": "Prisoners of war and civilian detainees",
     "link": "/about",
-    "figure": {
-      "value": 10000,
-      "unit": "people"
-    },
+    "figure": 10000,
     "second": {
       "value": 2000,
       "unit": "returned"
@@ -96,12 +81,9 @@
   },
   {
     "key": "infrastructure",
-    "label": "Civilian infrastructure hit (schools, hospitals, power, heat, water)",
+    "label": "Civilian infrastructure hit",
     "link": "/record",
-    "figure": {
-      "value": 5000,
-      "unit": "sites"
-    },
+    "figure": 5000,
     "source": {
       "name": "Example Reconstruction Agency",
       "url": "https://example.org/counters/infrastructure"

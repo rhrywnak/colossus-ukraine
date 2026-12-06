@@ -82,7 +82,7 @@ export interface Statement {
   sample: boolean;
 }
 
-/** A figure with its unit: 10,000 "people". */
+/** A second figure with what it counts: 1,000 "returned". */
 export interface Figure {
   value: number;
   unit: string;
@@ -97,7 +97,8 @@ export interface Counter {
   label: string;
   /** The page that holds its detail, such as `/record?filter=children`. */
   link: string;
-  figure?: Figure;
+  /** The main figure. Its label says what is counted, so it carries no unit. */
+  figure?: number;
   second?: Figure;
   source?: { name: string; url: string };
   asOf?: string;

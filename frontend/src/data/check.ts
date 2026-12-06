@@ -223,7 +223,7 @@ export function checkCounter(raw: unknown): Counter {
   const source = new Fields(f.raw("source"), `counter ${key}'s source`);
   return {
     ...base,
-    figure: checkFigure(f.raw("figure"), `counter ${key}'s figure`),
+    figure: f.count("figure"),
     second: f.has("second") ? checkFigure(f.raw("second"), `counter ${key}'s second figure`) : undefined,
     source: { name: source.text("name"), url: source.url("url") },
     asOf: f.date("asOf"),

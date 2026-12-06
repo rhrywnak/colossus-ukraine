@@ -18,7 +18,7 @@ export function HomeSection({
 }) {
   return (
     <section aria-labelledby={id} className="mt-14">
-      <h2 id={id} className="font-display text-2xl font-bold tracking-tight text-balance">
+      <h2 id={id} className="font-display text-2xl leading-[1.2] font-bold tracking-[-0.01em] text-balance">
         {title}
       </h2>
       <div className="mt-5">{children}</div>

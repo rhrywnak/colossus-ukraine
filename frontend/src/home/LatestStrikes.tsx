@@ -8,7 +8,7 @@ import { useLoad } from "../data/useLoad.ts";
 import { CARD_LINK } from "../ui/card.ts";
 import { HomeSection } from "../ui/HomeSection.tsx";
 import { Loaded } from "../ui/Loaded.tsx";
-import { SampleTag } from "../ui/SampleTag.tsx";
+import { SampleTag, TagSpace } from "../ui/SampleTag.tsx";
 
 /** The three newest strikes with two sources (decision D1: a one-source strike is not on Home). */
 const loadLatest = async (): Promise<Strike[]> => newest((await listStrikes()).filter(confirmed), 3);
@@ -19,15 +19,17 @@ function StrikeCard({ strike }: { strike: Strike }) {
       to={`/record/${strike.id}`}
       className={`${CARD_LINK} gap-2`}
     >
-      <span className="flex items-center justify-between gap-3">
-        <span className="font-mono text-xs text-muted">{formatDate(strike.date)}</span>
-        {strike.sample && <SampleTag />}
+      {strike.sample && <SampleTag corner />}
+      <span className="font-mono text-xs text-muted">
+        {strike.sample && <TagSpace />}
+        {formatDate(strike.date)}
       </span>
       <span className="font-semibold">
         {strike.town}, {strike.region}
       </span>
       <span className="text-sm text-muted">{strike.category.label}</span>
-      <span className="text-sm">
+      {/* The toll sits on the card's bottom line, level across a row of cards. */}
+      <span className="mt-auto pt-1 text-sm">
         <span className="font-semibold text-loss">{formatCount(strike.killed)} killed</span> ·{" "}
         <span className="font-semibold text-injured">{formatCount(strike.injured)} injured</span>
       </span>

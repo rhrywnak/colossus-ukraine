@@ -10,7 +10,7 @@ export function Opening() {
 
   return (
     <div className="max-w-3xl">
-      <h1 className="font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+      <h1 className="font-display text-4xl leading-[1.1] font-bold tracking-[-0.01em] text-balance sm:text-5xl">
         Peace achieved through the slaughter and erasure of a nation is not peace.
       </h1>
       <p className="mt-5 text-lg leading-relaxed">

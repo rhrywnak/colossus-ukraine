@@ -11,28 +11,27 @@ function sectionLinks(name: string): HTMLAnchorElement[] {
 
 const HUMAN_COST = "The Human Cost — Toll, Abductions, Captivity & Lifelines";
 
-/** The eight counters as the sample data has them (plan, table 7.1): label, what the card shows, target. */
+/**
+ * The eight counters as the sample data has them (plan, table 7.1, with the R2 fix): label,
+ * what the card shows (figure, pill, source, date), and where it opens. `null`: no figure yet.
+ */
 const COUNTERS: [string, string[] | null, string][] = [
-  ["Total civilians killed and injured", ["40,000people", "Example Monitoring Office · 30 November 2026"], "/record"],
-  ["Children killed and injured", ["2,000children", "Example Ombudsman Office · 30 November 2026"], "/record?filter=children"],
+  ["Total civilians killed and injured", ["40,000", "Example Monitoring Office", "30 November 2026"], "/record"],
+  ["Children killed and injured", ["2,000", "Example Ombudsman Office", "30 November 2026"], "/record?filter=children"],
   [
     "Children forcibly deported",
-    ["10,000children1,000 returned", "Example Children's Registry · 15 November 2026"],
+    ["10,000", "1,000 returned", "Example Children's Registry", "15 November 2026"],
     "/about",
   ],
   ["Elderly civilians killed and injured", null, "/about"],
   ["Families who lost several members", null, "/about"],
-  ["Civilians living under occupation", ["1,000,000people", "Example Statistics Office · 1 October 2026"], "/about"],
+  ["Civilians living under occupation", ["1,000,000", "Example Statistics Office", "1 October 2026"], "/about"],
   [
     "Prisoners of war and civilian detainees",
-    ["10,000people2,000 returned", "Example Ombudsman Office · 20 November 2026"],
+    ["10,000", "2,000 returned", "Example Ombudsman Office", "20 November 2026"],
     "/about",
   ],
-  [
-    "Civilian infrastructure hit (schools, hospitals, power, heat, water)",
-    ["5,000sites", "Example Reconstruction Agency · 1 November 2026"],
-    "/record",
-  ],
+  ["Civilian infrastructure hit", ["5,000", "Example Reconstruction Agency", "1 November 2026"], "/record"],
 ];
 
 describe("Home: the Human Cost", () => {
@@ -46,11 +45,15 @@ describe("Home: the Human Cost", () => {
       expect(card.textContent).toContain(label);
       expect(card.textContent).toContain("SAMPLE");
       expect(card.getAttribute("href")).toBe(href);
+      // The label says what is counted: no unit follows the figure.
+      expect(card.textContent).not.toMatch(/\b(people|children|sites)\b/);
       if (shows === null) {
         expect(card.textContent).toContain(NO_FIGURE);
+        expect(card.textContent).toContain("No source yet");
         expect(card.textContent).not.toMatch(/\d/);
       } else {
         for (const text of shows) expect(card.textContent).toContain(text);
+        expect(card.textContent).not.toContain("No source yet");
       }
     });
   });
@@ -72,10 +75,10 @@ describe("Home: withheld now", () => {
     await homeLoaded();
     const rows = within(screen.getByRole("region", { name: WITHHELD })).getAllByRole("listitem");
     expect(rows.map((row) => row.textContent)).toEqual([
-      "Sample air-defence package SAMPLEHeld by Example Executive Office since 1 November 2024Held for 765 days",
-      "Sample field-hospital equipment SAMPLEHeld by Example Customs Authority since 10 June 2025Held for 544 days",
-      "Sample power-grid repair parts SAMPLEHeld by Example Trade Ministry since 20 February 2026Held for 289 days",
-      "Sample armoured ambulances SAMPLEHeld by Example Defence Committee since 1 September 2026Held for 96 days",
+      "SAMPLESample air-defence packageHeld by Example Executive Office since 1 November 2024Held for 765 days",
+      "SAMPLESample field-hospital equipmentHeld by Example Customs Authority since 10 June 2025Held for 544 days",
+      "SAMPLESample power-grid repair partsHeld by Example Trade Ministry since 20 February 2026Held for 289 days",
+      "SAMPLESample armoured ambulancesHeld by Example Defence Committee since 1 September 2026Held for 96 days",
     ]);
   });
 
@@ -109,7 +112,7 @@ describe("Home: latest in the Record and latest statements", () => {
       "/record",
     ]);
     expect(cards[0]?.textContent).toBe(
-      "28 November 2026SAMPLESample Town D, Sample Region NorthPower20 killed · 50 injured",
+      "SAMPLE28 November 2026Sample Town D, Sample Region NorthPower20 killed · 50 injured",
     );
   });
 
