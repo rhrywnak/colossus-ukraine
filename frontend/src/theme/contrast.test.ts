@@ -39,6 +39,13 @@ const PAIRS: [string, string, number][] = [
   ["muted", "subtle", 4.5],
   ["accent", "page", 4.5],
   ["loss", "page", 4.5],
+  // Home's figures and pills: loss red and injured amber on cards, returned emerald on the
+  // pill's subtle background and on cards.
+  ["loss", "card", 4.5],
+  ["loss", "subtle", 4.5],
+  ["injured", "card", 4.5],
+  ["returned", "subtle", 4.5],
+  ["returned", "card", 4.5],
   ["banner-text", "banner-bg", 4.5],
   ["accent", "card", 3],
   // The header bar: wordmark, nav and switch text, then the current-page underline and the

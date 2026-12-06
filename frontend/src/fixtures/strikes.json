@@ -1,0 +1,333 @@
+[
+  {
+    "id": "S-2024-0215-01",
+    "date": "2024-02-15",
+    "town": "Sample Town A",
+    "region": "Sample Region North",
+    "category": "homes",
+    "weapon": "Sample missile",
+    "killed": 10,
+    "injured": 20,
+    "children": 2,
+    "summary": "A sample strike on a block of flats, invented for design.",
+    "sources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/strikes/s-2024-0215-01/1",
+        "published": "2024-02-15",
+        "archiveUrl": "https://example.org/archive/strikes/s-2024-0215-01/1",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/strikes/s-2024-0215-01/2",
+        "published": "2024-02-15",
+        "archiveUrl": "https://example.org/archive/strikes/s-2024-0215-01/2",
+        "language": "uk"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2024-0610-01",
+    "date": "2024-06-10",
+    "town": "Sample Town B",
+    "region": "Sample Region East",
+    "category": "hospital",
+    "weapon": "Sample drone",
+    "killed": 5,
+    "injured": 30,
+    "children": 0,
+    "summary": "A sample strike on a hospital, invented for design.",
+    "sources": [
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/strikes/s-2024-0610-01/1",
+        "published": "2024-06-10",
+        "archiveUrl": "https://example.org/archive/strikes/s-2024-0610-01/1",
+        "language": "en"
+      },
+      {
+        "outlet": "Placeholder Times",
+        "url": "https://example.org/strikes/s-2024-0610-01/2",
+        "published": "2024-06-10",
+        "archiveUrl": "https://example.org/archive/strikes/s-2024-0610-01/2",
+        "language": "uk"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2024-1012-01",
+    "date": "2024-10-12",
+    "town": "Sample Town C",
+    "region": "Sample Region South",
+    "category": "power",
+    "killed": 0,
+    "injured": 10,
+    "children": 0,
+    "summary": "A sample strike on a power station, invented for design.",
+    "sources": [
+      {
+        "outlet": "Placeholder Times",
+        "url": "https://example.org/strikes/s-2024-1012-01/1",
+        "published": "2024-10-12",
+        "archiveUrl": "https://example.org/archive/strikes/s-2024-1012-01/1",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2025-0120-01",
+    "date": "2025-01-20",
+    "town": "Sample Town D",
+    "region": "Sample Region North",
+    "category": "heat",
+    "weapon": "Sample missile",
+    "killed": 10,
+    "injured": 20,
+    "children": 2,
+    "summary": "A sample strike on a heating plant, invented for design.",
+    "sources": [
+      {
+        "outlet": "Example Daily",
+        "url": "https://example.org/strikes/s-2025-0120-01/1",
+        "published": "2025-01-20",
+        "archiveUrl": "https://example.org/archive/strikes/s-2025-0120-01/1",
+        "language": "en"
+      },
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/strikes/s-2025-0120-01/2",
+        "published": "2025-01-20",
+        "archiveUrl": "https://example.org/archive/strikes/s-2025-0120-01/2",
+        "language": "uk"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2025-0405-01",
+    "date": "2025-04-05",
+    "town": "Sample Town E",
+    "region": "Sample Region East",
+    "category": "school",
+    "weapon": "Sample drone",
+    "killed": 5,
+    "injured": 10,
+    "children": 5,
+    "summary": "A sample strike on a school, invented for design.",
+    "sources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/strikes/s-2025-0405-01/1",
+        "published": "2025-04-05",
+        "archiveUrl": "https://example.org/archive/strikes/s-2025-0405-01/1",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/strikes/s-2025-0405-01/2",
+        "published": "2025-04-05",
+        "archiveUrl": "https://example.org/archive/strikes/s-2025-0405-01/2",
+        "language": "uk"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2025-0718-01",
+    "date": "2025-07-18",
+    "town": "Sample Town F",
+    "region": "Sample Region West",
+    "category": "water",
+    "killed": 0,
+    "injured": 10,
+    "children": 0,
+    "summary": "A sample strike on a water pumping station, invented for design.",
+    "sources": [
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/strikes/s-2025-0718-01/1",
+        "published": "2025-07-18",
+        "archiveUrl": "https://example.org/archive/strikes/s-2025-0718-01/1",
+        "language": "en"
+      },
+      {
+        "outlet": "Placeholder Times",
+        "url": "https://example.org/strikes/s-2025-0718-01/2",
+        "published": "2025-07-18",
+        "archiveUrl": "https://example.org/archive/strikes/s-2025-0718-01/2",
+        "language": "uk"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2025-1003-01",
+    "date": "2025-10-03",
+    "town": "Sample Town G",
+    "region": "Sample Region South",
+    "category": "transport",
+    "weapon": "Sample missile",
+    "killed": 20,
+    "injured": 40,
+    "children": 0,
+    "summary": "A sample strike on a railway station, invented for design.",
+    "sources": [
+      {
+        "outlet": "Placeholder Times",
+        "url": "https://example.org/strikes/s-2025-1003-01/1",
+        "published": "2025-10-03",
+        "archiveUrl": "https://example.org/archive/strikes/s-2025-1003-01/1",
+        "language": "en"
+      },
+      {
+        "outlet": "Example Daily",
+        "url": "https://example.org/strikes/s-2025-1003-01/2",
+        "published": "2025-10-03",
+        "archiveUrl": "https://example.org/archive/strikes/s-2025-1003-01/2",
+        "language": "uk"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2026-0214-01",
+    "date": "2026-02-14",
+    "town": "Sample Town A",
+    "region": "Sample Region North",
+    "category": "aid-point",
+    "weapon": "Sample drone",
+    "killed": 10,
+    "injured": 10,
+    "children": 0,
+    "summary": "A sample strike on an aid distribution point, invented for design.",
+    "sources": [
+      {
+        "outlet": "Example Daily",
+        "url": "https://example.org/strikes/s-2026-0214-01/1",
+        "published": "2026-02-14",
+        "archiveUrl": "https://example.org/archive/strikes/s-2026-0214-01/1",
+        "language": "en"
+      },
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/strikes/s-2026-0214-01/2",
+        "published": "2026-02-14",
+        "archiveUrl": "https://example.org/archive/strikes/s-2026-0214-01/2",
+        "language": "uk"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2026-0822-01",
+    "date": "2026-08-22",
+    "town": "Sample Town B",
+    "region": "Sample Region East",
+    "category": "homes",
+    "weapon": "Sample missile",
+    "killed": 10,
+    "injured": 30,
+    "children": 5,
+    "summary": "A sample strike on a block of flats, invented for design.",
+    "sources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/strikes/s-2026-0822-01/1",
+        "published": "2026-08-22",
+        "archiveUrl": "https://example.org/archive/strikes/s-2026-0822-01/1",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/strikes/s-2026-0822-01/2",
+        "published": "2026-08-22",
+        "archiveUrl": "https://example.org/archive/strikes/s-2026-0822-01/2",
+        "language": "uk"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2026-1020-01",
+    "date": "2026-10-20",
+    "town": "Sample Town C",
+    "region": "Sample Region South",
+    "category": "hospital",
+    "weapon": "Sample drone",
+    "killed": 10,
+    "injured": 20,
+    "children": 0,
+    "summary": "A sample strike on a hospital, invented for design.",
+    "sources": [
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/strikes/s-2026-1020-01/1",
+        "published": "2026-10-20",
+        "archiveUrl": "https://example.org/archive/strikes/s-2026-1020-01/1",
+        "language": "en"
+      },
+      {
+        "outlet": "Placeholder Times",
+        "url": "https://example.org/strikes/s-2026-1020-01/2",
+        "published": "2026-10-20",
+        "archiveUrl": "https://example.org/archive/strikes/s-2026-1020-01/2",
+        "language": "uk"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2026-1128-01",
+    "date": "2026-11-28",
+    "town": "Sample Town D",
+    "region": "Sample Region North",
+    "category": "power",
+    "weapon": "Sample missile",
+    "killed": 20,
+    "injured": 50,
+    "children": 5,
+    "summary": "A sample strike on a power station, invented for design.",
+    "sources": [
+      {
+        "outlet": "Placeholder Times",
+        "url": "https://example.org/strikes/s-2026-1128-01/1",
+        "published": "2026-11-28",
+        "archiveUrl": "https://example.org/archive/strikes/s-2026-1128-01/1",
+        "language": "en"
+      },
+      {
+        "outlet": "Example Daily",
+        "url": "https://example.org/strikes/s-2026-1128-01/2",
+        "published": "2026-11-28",
+        "archiveUrl": "https://example.org/archive/strikes/s-2026-1128-01/2",
+        "language": "uk"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "S-2026-1130-01",
+    "date": "2026-11-30",
+    "town": "Sample Town H",
+    "region": "Sample Region West",
+    "category": "other",
+    "killed": 5,
+    "injured": 5,
+    "children": 0,
+    "summary": "A sample strike on a market, invented for design.",
+    "sources": [
+      {
+        "outlet": "Example Daily",
+        "url": "https://example.org/strikes/s-2026-1130-01/1",
+        "published": "2026-11-30",
+        "archiveUrl": "https://example.org/archive/strikes/s-2026-1130-01/1",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  }
+]

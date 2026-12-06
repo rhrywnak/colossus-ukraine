@@ -1,8 +1,10 @@
 import { Link } from "react-router";
 
+import { DataAsOf } from "./DataAsOf.tsx";
+
 /**
  * The foot of every page. All three links go to About for now; R7 points the last two at its
- * sections. The date the data is as of joins with the first sample data (R2).
+ * sections. Last, the date the data is as of.
  */
 export function Footer() {
   const link = "underline decoration-hairline underline-offset-4 hover:text-text";
@@ -24,6 +26,7 @@ export function Footer() {
             Report an error
           </Link>
         </li>
+        <DataAsOf />
       </ul>
     </footer>
   );

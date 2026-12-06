@@ -1,6 +1,7 @@
 import type { RouteObject } from "react-router";
 
 import { Layout, type PageHandle } from "./frame/Layout.tsx";
+import { Home } from "./home/Home.tsx";
 import { About } from "./pages/About.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
 import { Placeholder } from "./pages/Placeholder.tsx";
@@ -10,7 +11,7 @@ const sample = { sample: true } satisfies PageHandle;
 
 /**
  * Every page of the site, by address, inside the shared frame (`Layout`). Each placeholder is
- * replaced by its real page in R2–R7; the addresses stay. `*` catches every other address.
+ * replaced by its real page in R3–R7 (Home arrived in R2); the addresses stay. `*` catches every other address.
  */
 export const routes: RouteObject[] = [
   {
@@ -19,12 +20,7 @@ export const routes: RouteObject[] = [
       {
         index: true,
         handle: sample,
-        element: (
-          <Placeholder
-            title="The Living Ledger"
-            line="A public record of Russia's war on Ukrainian civilians, beside the record of those who withhold Ukraine's support."
-          />
-        ),
+        element: <Home />,
       },
       {
         path: "record",

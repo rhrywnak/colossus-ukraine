@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 
 import { pageHeading, renderAt } from "./test/renderAt.tsx";
 
+const HOME = "Peace achieved through the slaughter and erasure of a nation is not peace.";
+
 const NAV = [
-  { name: "Home", path: "/", heading: "The Living Ledger" },
+  { name: "Home", path: "/", heading: HOME },
   { name: "The Record", path: "/record", heading: "The Record" },
   { name: "Withheld", path: "/withheld", heading: "Withheld" },
   { name: "Public Voices", path: "/voices", heading: "Public Voices" },
@@ -57,7 +59,8 @@ describe("every address", () => {
   it.each(PAGES)("$path opens straight from its address, with its tab title", async ({ path, heading }) => {
     renderAt(path);
     expect(pageHeading()).toBe(heading);
-    const title = heading === "The Living Ledger" ? heading : `${heading} — The Living Ledger`;
+    // Home's heading is the opening line; its tab title is the site's name alone.
+    const title = heading === HOME ? "The Living Ledger" : `${heading} — The Living Ledger`;
     await screen.findByRole("heading", { level: 1 });
     expect(document.title).toBe(title);
   });

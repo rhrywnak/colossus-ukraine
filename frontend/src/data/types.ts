@@ -1,0 +1,111 @@
+/**
+ * The records the site shows (UI reference, section 6). Every record says whether it is sample
+ * data, so a card can carry its "SAMPLE" tag. Lists that vary (categories, roles, counters) are
+ * data, not unions here: a category is whatever `categories.json`, and later the database, holds.
+ */
+
+/** A label the reader sees, with the key records use to name it. */
+export interface Category {
+  key: string;
+  label: string;
+}
+
+/** Where a fact was published. */
+export interface Source {
+  outlet: string;
+  url: string;
+  /** `YYYY-MM-DD` */
+  published: string;
+  archiveUrl?: string;
+  language: string;
+}
+
+/** One attack on civilians. Whether it is confirmed is worked out from `sources` (select.ts). */
+export interface Strike {
+  /** `S-YYYY-MMDD-NN` */
+  id: string;
+  date: string;
+  town: string;
+  region: string;
+  category: Category;
+  weapon?: string;
+  killed: number;
+  injured: number;
+  children: number;
+  summary: string;
+  sources: Source[];
+  sample: boolean;
+}
+
+/** Support for Ukraine that was approved or paid for, then held back. */
+export interface Hold {
+  /** `H-NN` */
+  id: string;
+  what: string;
+  amount?: string;
+  approvedBy: string;
+  approvedOn: string;
+  paidBy: string;
+  heldBy: string;
+  heldSince: string;
+  /** Absent while the hold is ongoing. */
+  releasedOn?: string;
+  summary: string;
+  sources: Source[];
+  sample: boolean;
+}
+
+/** A public figure whose statements the site records. */
+export interface Voice {
+  slug: string;
+  name: string;
+  role: Category;
+  country: string;
+  organisation: string;
+  description: string;
+  /** Their reply, or empty when none was received. */
+  reply: string;
+  sample: boolean;
+}
+
+/** One public statement, word for word, with the voice who made it. */
+export interface Statement {
+  /** `ST-NN` */
+  id: string;
+  voice: Pick<Voice, "slug" | "name" | "role">;
+  date: string;
+  quote: string;
+  where: string;
+  url: string;
+  archiveUrl?: string;
+  category: Category;
+  sample: boolean;
+}
+
+/** A figure with its unit: 10,000 "people". */
+export interface Figure {
+  value: number;
+  unit: string;
+}
+
+/**
+ * One Human Cost counter. A counter with no official figure has no `figure`, `source` or
+ * `asOf` at all: the checks in check.ts refuse a figure without its source and date.
+ */
+export interface Counter {
+  key: string;
+  label: string;
+  /** The page that holds its detail, such as `/record?filter=children`. */
+  link: string;
+  figure?: Figure;
+  second?: Figure;
+  source?: { name: string; url: string };
+  asOf?: string;
+  sample: boolean;
+}
+
+/** The date the whole data set is as of. */
+export interface DataDate {
+  date: string;
+  sample: boolean;
+}

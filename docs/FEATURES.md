@@ -26,3 +26,4 @@ UKRAINE_UI_REFERENCE_v1.md`, section 7). Each group keeps its page when the real
 | # | Page group | Done when | State |
 |---|---|---|---|
 | R1 | Frame, theme and routes | Every nav link opens its own URL; reload keeps the page; the theme follows the system, switches and is remembered; dark mode right on every element; keyboard reaches every link and the switch with a visible focus ring; an unknown URL shows the not-found page | built |
+| R2 | Home, with the sample-data layer | All eight counters show figure, source and date, or the "no official figure" note; each card opens the right place; hold day counts right on a fixed today; the same-period figure matches the two-source strikes; the latest strikes and statements are the three newest and link right; banner and SAMPLE tags; axe clean in both themes; reads well on desktop and phone | built |

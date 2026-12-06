@@ -1,0 +1,93 @@
+import { describe, expect, it } from "vitest";
+
+import { dataAsOf, getStrike, listCounters, listHolds, listStatements, listStrikes, listVoices } from "./data.ts";
+import { loadSample, type RawSet } from "./sample.ts";
+import { confirmed } from "./select.ts";
+
+/** The sample set with one file replaced. */
+function withChange(change: Partial<RawSet>) {
+  return async () => ({ ...(await loadSample()), ...change });
+}
+
+describe("the sample data keeps the sample rules", () => {
+  it("has 12 strikes over three years, every category, and exactly two with one source", async () => {
+    const strikes = await listStrikes();
+    expect(strikes).toHaveLength(12);
+    expect(new Set(strikes.map((s) => s.date.slice(0, 4)))).toEqual(new Set(["2024", "2025", "2026"]));
+    expect(new Set(strikes.map((s) => s.category.label)).size).toBe(9);
+    expect(strikes.filter((s) => !confirmed(s))).toHaveLength(2);
+  });
+
+  it("has 5 holds, one released", async () => {
+    const holds = await listHolds();
+    expect(holds).toHaveLength(5);
+    expect(holds.filter((h) => h.releasedOn !== undefined)).toHaveLength(1);
+  });
+
+  it("has 8 voices with 2 to 4 statements each, using all 7 statement categories", async () => {
+    const [voices, statements] = await Promise.all([listVoices(), listStatements()]);
+    expect(voices).toHaveLength(8);
+    for (const voice of voices) {
+      const count = statements.filter((s) => s.voice.slug === voice.slug).length;
+      expect(count).toBeGreaterThanOrEqual(2);
+      expect(count).toBeLessThanOrEqual(4);
+    }
+    expect(new Set(statements.map((s) => s.category.label)).size).toBe(7);
+  });
+
+  it("has 8 counters, two without a figure", async () => {
+    const counters = await listCounters();
+    expect(counters).toHaveLength(8);
+    expect(counters.filter((c) => c.figure === undefined).map((c) => c.label)).toEqual([
+      "Elderly civilians killed and injured",
+      "Families who lost several members",
+    ]);
+  });
+
+  it("marks every record as sample and links only to example.org", async () => {
+    const raw = JSON.stringify(await loadSample());
+    const links = [...raw.matchAll(/"(https?:[^"]*)"/g)].map((m) => m[1]);
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.every((link) => link?.startsWith("https://example.org/"))).toBe(true);
+    const records = [
+      ...(await listStrikes()),
+      ...(await listHolds()),
+      ...(await listVoices()),
+      ...(await listStatements()),
+      ...(await listCounters()),
+    ];
+    expect(records.every((record) => record.sample)).toBe(true);
+    expect(await dataAsOf()).toEqual({ date: "2026-12-01", sample: true });
+  });
+});
+
+describe("getStrike", () => {
+  it("finds a strike by id, or answers null", async () => {
+    expect((await getStrike("S-2026-1128-01"))?.town).toBe("Sample Town D");
+    expect(await getStrike("S-1999-0101-01")).toBeNull();
+  });
+});
+
+describe("a bad record is an error, not a broken page", () => {
+  it("refuses a list that is not a list", async () => {
+    await expect(listHolds(withChange({ holds: {} }))).rejects.toThrow("the holds are not a list");
+  });
+
+  it("refuses a statement naming an unknown voice", async () => {
+    const statements = [{ id: "ST-99", voice: "nobody", date: "2026-01-01" }];
+    await expect(listStatements(withChange({ statements }))).rejects.toThrow(
+      'statement ST-99: voice "nobody" is not a known public voice',
+    );
+  });
+
+  it("refuses a voice with an unknown role", async () => {
+    const voices = [{ slug: "example-x", name: "Example X", role: "king" }];
+    await expect(listVoices(withChange({ voices }))).rejects.toThrow('role "king" is not a known category');
+  });
+
+  it("refuses a data date that is not a date", async () => {
+    await expect(dataAsOf(withChange({ meta: { dataAsOf: "soon", sample: true } }))).rejects.toThrow(
+      "dataAsOf is not a date",
+    );
+  });
+});

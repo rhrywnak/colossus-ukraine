@@ -33,4 +33,15 @@ export default tseslint.config(
     ignores: ["**/*.test.tsx", "src/test/**"],
     rules: { "max-lines": ["error", { max: 150, skipBlankLines: true, skipComments: true }] },
   },
+  {
+    // Pages never read sample data directly: only the data layer does (UI reference, section 5).
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/data/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: [{ group: ["**/fixtures/**"], message: "Read data through src/data/, never the fixtures." }] },
+      ],
+    },
+  },
 );

@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 
-import { renderAt } from "./test/renderAt.tsx";
+import { homeLoaded, renderAt } from "./test/renderAt.tsx";
 import { applyTheme, type Theme } from "./theme/theme.ts";
 
 const PATHS = [
@@ -34,6 +34,8 @@ describe("accessibility (axe)", () => {
       applyTheme(theme, document.documentElement);
       renderAt(path);
       await screen.findByRole("heading", { level: 1 });
+      // Home's sections load after its heading; axe checks the page once they are all there.
+      if (path === "/") await homeLoaded();
       expect(await violations()).toEqual([]);
     });
   }

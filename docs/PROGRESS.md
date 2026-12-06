@@ -3,6 +3,8 @@
 Two lines per session, newest first: what was done, what is next.
 
 ## 2026-12-06
+- Done: R2 Home with the sample-data layer (branch r2-home): fixtures in src/fixtures/, checked data layer in src/data/, five Home sections, "Data as of" in the footer.
+- Next: the primary user checks Home in both themes and merges r2-home; then R3 (The Record), which must honour `/record?filter=children`.
 - Done: R1 look applied (graphite bar with the flag, Inter Tight headings, Graphite dark mode); Source Serif 4 removed.
 - Next: the primary user checks R1 in both themes, pushes and merges r1-frame-theme-routes, deletes r1-design-preview; then R2.
 - Done: R1 frame, theme and routes (branch r1-frame-theme-routes); dev-local.sh stop now stops both servers.

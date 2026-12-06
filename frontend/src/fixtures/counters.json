@@ -1,0 +1,112 @@
+[
+  {
+    "key": "civilians",
+    "label": "Total civilians killed and injured",
+    "link": "/record",
+    "figure": {
+      "value": 40000,
+      "unit": "people"
+    },
+    "source": {
+      "name": "Example Monitoring Office",
+      "url": "https://example.org/counters/civilians"
+    },
+    "asOf": "2026-11-30",
+    "sample": true
+  },
+  {
+    "key": "children",
+    "label": "Children killed and injured",
+    "link": "/record?filter=children",
+    "figure": {
+      "value": 2000,
+      "unit": "children"
+    },
+    "source": {
+      "name": "Example Ombudsman Office",
+      "url": "https://example.org/counters/children"
+    },
+    "asOf": "2026-11-30",
+    "sample": true
+  },
+  {
+    "key": "children-deported",
+    "label": "Children forcibly deported",
+    "link": "/about",
+    "figure": {
+      "value": 10000,
+      "unit": "children"
+    },
+    "second": {
+      "value": 1000,
+      "unit": "returned"
+    },
+    "source": {
+      "name": "Example Children's Registry",
+      "url": "https://example.org/counters/children-deported"
+    },
+    "asOf": "2026-11-15",
+    "sample": true
+  },
+  {
+    "key": "elderly",
+    "label": "Elderly civilians killed and injured",
+    "link": "/about",
+    "sample": true
+  },
+  {
+    "key": "families",
+    "label": "Families who lost several members",
+    "link": "/about",
+    "sample": true
+  },
+  {
+    "key": "occupation",
+    "label": "Civilians living under occupation",
+    "link": "/about",
+    "figure": {
+      "value": 1000000,
+      "unit": "people"
+    },
+    "source": {
+      "name": "Example Statistics Office",
+      "url": "https://example.org/counters/occupation"
+    },
+    "asOf": "2026-10-01",
+    "sample": true
+  },
+  {
+    "key": "captives",
+    "label": "Prisoners of war and civilian detainees",
+    "link": "/about",
+    "figure": {
+      "value": 10000,
+      "unit": "people"
+    },
+    "second": {
+      "value": 2000,
+      "unit": "returned"
+    },
+    "source": {
+      "name": "Example Ombudsman Office",
+      "url": "https://example.org/counters/captives"
+    },
+    "asOf": "2026-11-20",
+    "sample": true
+  },
+  {
+    "key": "infrastructure",
+    "label": "Civilian infrastructure hit (schools, hospitals, power, heat, water)",
+    "link": "/record",
+    "figure": {
+      "value": 5000,
+      "unit": "sites"
+    },
+    "source": {
+      "name": "Example Reconstruction Agency",
+      "url": "https://example.org/counters/infrastructure"
+    },
+    "asOf": "2026-11-01",
+    "sample": true
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "senator-example-one",
+    "name": "Senator Example One",
+    "role": "legislator",
+    "country": "Example Country A",
+    "organisation": "Example Senate",
+    "description": "A sample legislator invented for design.",
+    "reply": "",
+    "sample": true
+  },
+  {
+    "slug": "dr-placeholder-analyst",
+    "name": "Dr. Placeholder Analyst",
+    "role": "analyst",
+    "country": "Example Country A",
+    "organisation": "Example Policy Institute",
+    "description": "A sample analyst invented for design.",
+    "reply": "",
+    "sample": true
+  },
+  {
+    "slug": "professor-sample-one",
+    "name": "Professor Sample One",
+    "role": "academic",
+    "country": "Example Country B",
+    "organisation": "Example University",
+    "description": "A sample academic invented for design.",
+    "reply": "",
+    "sample": true
+  },
+  {
+    "slug": "minister-example-two",
+    "name": "Minister Example Two",
+    "role": "official",
+    "country": "Example Country C",
+    "organisation": "Example Foreign Ministry",
+    "description": "A sample official invented for design.",
+    "reply": "",
+    "sample": true
+  },
+  {
+    "slug": "example-host-three",
+    "name": "Example Host Three",
+    "role": "commentator",
+    "country": "Example Country A",
+    "organisation": "Example Broadcast Network",
+    "description": "A sample commentator invented for design.",
+    "reply": "",
+    "sample": true
+  },
+  {
+    "slug": "example-advocate-four",
+    "name": "Example Advocate Four",
+    "role": "advocate",
+    "country": "Example Country B",
+    "organisation": "Example Peace Campaign",
+    "description": "A sample advocate invented for design.",
+    "reply": "",
+    "sample": true
+  },
+  {
+    "slug": "representative-example-five",
+    "name": "Representative Example Five",
+    "role": "legislator",
+    "country": "Example Country A",
+    "organisation": "Example House",
+    "description": "A sample legislator invented for design.",
+    "reply": "",
+    "sample": true
+  },
+  {
+    "slug": "example-writer-six",
+    "name": "Example Writer Six",
+    "role": "commentator",
+    "country": "Example Country C",
+    "organisation": "Example Weekly",
+    "description": "A sample commentator invented for design.",
+    "reply": "",
+    "sample": true
+  }
+]

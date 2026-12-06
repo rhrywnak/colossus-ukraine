@@ -1,0 +1,111 @@
+import { describe, expect, it } from "vitest";
+
+import { checkCounter, checkHold, checkStrike, isIsoDate } from "./check.ts";
+
+const HOMES = [{ key: "homes", label: "Homes" }];
+
+const goodSource = { outlet: "Example News", url: "https://example.org/a", published: "2026-01-01", language: "en" };
+
+const goodStrike = {
+  id: "S-2026-0101-01",
+  date: "2026-01-01",
+  town: "Sample Town A",
+  region: "Sample Region North",
+  category: "homes",
+  killed: 1,
+  injured: 2,
+  children: 0,
+  summary: "A sample strike.",
+  sources: [goodSource],
+  sample: true,
+};
+
+describe("checkStrike", () => {
+  it("reads a good strike and resolves its category", () => {
+    expect(checkStrike(goodStrike, HOMES).category).toEqual({ key: "homes", label: "Homes" });
+  });
+
+  it.each([
+    [{ id: "S-1" }, "a strike: id is not a strike id"],
+    [{ date: "2026-02-30" }, "strike S-2026-0101-01: date is not a date"],
+    [{ killed: -1 }, "strike S-2026-0101-01: killed is not a whole number"],
+    [{ killed: "3" }, "strike S-2026-0101-01: killed is not a whole number"],
+    [{ category: "castle" }, 'strike S-2026-0101-01: category "castle" is not a known category'],
+    [{ sources: "Example News" }, "strike S-2026-0101-01: sources is not a list"],
+    [{ sample: undefined }, "strike S-2026-0101-01: sample is not true or false"],
+  ])("refuses %o, naming the record and field", (change, message) => {
+    expect(() => checkStrike({ ...goodStrike, ...change }, HOMES)).toThrow(message);
+  });
+
+  it("reads an empty archive link as none", () => {
+    const sources = [{ ...goodSource, archiveUrl: "" }];
+    expect(checkStrike({ ...goodStrike, sources }, HOMES).sources[0]?.archiveUrl).toBeUndefined();
+  });
+
+  it("refuses a source link that is not https", () => {
+    const sources = [{ ...goodSource, url: "http://example.org/a" }];
+    expect(() => checkStrike({ ...goodStrike, sources }, HOMES)).toThrow("url is not an https link");
+  });
+});
+
+describe("checkCounter", () => {
+  const figure = { value: 1000, unit: "people" };
+  const source = { name: "Example Office", url: "https://example.org/c" };
+  const base = { key: "k", label: "A counter", link: "/record", sample: true };
+
+  it("reads a counter with its figure, source and date", () => {
+    const counter = checkCounter({ ...base, figure, source, asOf: "2026-11-30" });
+    expect(counter.figure).toEqual(figure);
+    expect(counter.source).toEqual(source);
+  });
+
+  it("reads a counter with no figure, source or date", () => {
+    expect(checkCounter(base)).toEqual(base);
+  });
+
+  it.each([
+    [{ figure, asOf: "2026-11-30" }, "source is missing"],
+    [{ figure, source }, "asOf is missing"],
+    [{ source }, "source is given without a figure"],
+    [{ asOf: "2026-11-30" }, "asOf is given without a figure"],
+    [{ second: figure }, "second is given without a figure"],
+  ])("never lets a figure through without its source and date: %o", (change, message) => {
+    expect(() => checkCounter({ ...base, ...change })).toThrow(`counter k: ${message}`);
+  });
+
+  it("refuses a link that leaves the site", () => {
+    for (const link of ["https://example.org", "//example.org/x"]) {
+      expect(() => checkCounter({ ...base, link })).toThrow("link is not a page of this site");
+    }
+  });
+});
+
+describe("isIsoDate", () => {
+  it.each([
+    ["2024-02-29", true],
+    ["2025-02-29", false],
+    ["2026-13-01", false],
+    ["2026-1-01", false],
+  ])("%s → %s", (value, ok) => {
+    expect(isIsoDate(value)).toBe(ok);
+  });
+});
+
+describe("checkHold", () => {
+  it("refuses a release dated before the hold began", () => {
+    const raw = {
+      id: "H-01",
+      what: "Sample package",
+      approvedBy: "Example Congress",
+      approvedOn: "2025-01-01",
+      paidBy: "Example Country B",
+      heldBy: "Example Office",
+      heldSince: "2025-06-10",
+      releasedOn: "2025-01-01",
+      summary: "A sample hold.",
+      sources: [],
+      sample: true,
+    };
+    expect(() => checkHold(raw)).toThrow("hold H-01: releasedOn is before heldSince");
+  });
+});

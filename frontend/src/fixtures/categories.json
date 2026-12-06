@@ -1,0 +1,96 @@
+{
+  "strike": [
+    {
+      "key": "homes",
+      "label": "Homes"
+    },
+    {
+      "key": "hospital",
+      "label": "Hospital"
+    },
+    {
+      "key": "school",
+      "label": "School"
+    },
+    {
+      "key": "power",
+      "label": "Power"
+    },
+    {
+      "key": "heat",
+      "label": "Heat"
+    },
+    {
+      "key": "water",
+      "label": "Water"
+    },
+    {
+      "key": "transport",
+      "label": "Transport"
+    },
+    {
+      "key": "aid-point",
+      "label": "Aid point"
+    },
+    {
+      "key": "other",
+      "label": "Other"
+    }
+  ],
+  "statement": [
+    {
+      "key": "give-up-land",
+      "label": "Calls for Ukraine to give up land"
+    },
+    {
+      "key": "stop-aid",
+      "label": "Calls to stop or slow aid"
+    },
+    {
+      "key": "kremlin-claim",
+      "label": "Repeats a Kremlin claim"
+    },
+    {
+      "key": "blames-ukraine-or-west",
+      "label": "Blames Ukraine or the West for the war"
+    },
+    {
+      "key": "denies-attacks",
+      "label": "Denies or excuses attacks on civilians"
+    },
+    {
+      "key": "not-a-nation",
+      "label": "Calls Ukraine not a real nation"
+    },
+    {
+      "key": "other",
+      "label": "Other"
+    }
+  ],
+  "role": [
+    {
+      "key": "official",
+      "label": "Official"
+    },
+    {
+      "key": "legislator",
+      "label": "Legislator"
+    },
+    {
+      "key": "academic",
+      "label": "Academic"
+    },
+    {
+      "key": "analyst",
+      "label": "Analyst"
+    },
+    {
+      "key": "commentator",
+      "label": "Commentator"
+    },
+    {
+      "key": "advocate",
+      "label": "Advocate"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "H-01",
+    "what": "Sample artillery shells",
+    "amount": "$100 million",
+    "approvedBy": "Example Parliament",
+    "approvedOn": "2024-02-01",
+    "paidBy": "Example Country B",
+    "heldBy": "Example Finance Office",
+    "heldSince": "2024-03-15",
+    "releasedOn": "2024-09-01",
+    "summary": "Sample artillery shells, approved and paid for, then held back. Invented for design.",
+    "sources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/holds/h-01",
+        "published": "2024-03-15",
+        "archiveUrl": "https://example.org/archive/holds/h-01",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "H-02",
+    "what": "Sample air-defence package",
+    "amount": "$500 million",
+    "approvedBy": "Example Congress",
+    "approvedOn": "2024-10-01",
+    "paidBy": "Example Country B",
+    "heldBy": "Example Executive Office",
+    "heldSince": "2024-11-01",
+    "summary": "Sample air-defence package, approved and paid for, then held back. Invented for design.",
+    "sources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/holds/h-02",
+        "published": "2024-11-01",
+        "archiveUrl": "https://example.org/archive/holds/h-02",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "H-03",
+    "what": "Sample field-hospital equipment",
+    "amount": "$50 million",
+    "approvedBy": "Example Congress",
+    "approvedOn": "2025-05-01",
+    "paidBy": "Example Country C",
+    "heldBy": "Example Customs Authority",
+    "heldSince": "2025-06-10",
+    "summary": "Sample field-hospital equipment, approved and paid for, then held back. Invented for design.",
+    "sources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/holds/h-03",
+        "published": "2025-06-10",
+        "archiveUrl": "https://example.org/archive/holds/h-03",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "H-04",
+    "what": "Sample power-grid repair parts",
+    "amount": "$20 million",
+    "approvedBy": "Example Parliament",
+    "approvedOn": "2026-02-01",
+    "paidBy": "Example Country B",
+    "heldBy": "Example Trade Ministry",
+    "heldSince": "2026-02-20",
+    "summary": "Sample power-grid repair parts, approved and paid for, then held back. Invented for design.",
+    "sources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/holds/h-04",
+        "published": "2026-02-20",
+        "archiveUrl": "https://example.org/archive/holds/h-04",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "H-05",
+    "what": "Sample armoured ambulances",
+    "amount": "$10 million",
+    "approvedBy": "Example Congress",
+    "approvedOn": "2026-08-01",
+    "paidBy": "Example Country C",
+    "heldBy": "Example Defence Committee",
+    "heldSince": "2026-09-01",
+    "summary": "Sample armoured ambulances, approved and paid for, then held back. Invented for design.",
+    "sources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/holds/h-05",
+        "published": "2026-09-01",
+        "archiveUrl": "https://example.org/archive/holds/h-05",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  }
+]

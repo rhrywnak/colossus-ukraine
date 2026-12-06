@@ -23,6 +23,8 @@
   --hairline: #e2dfd7;
   --accent: #0057b7;
   --loss: #991b1b;
+  --injured: #92400e;
+  --returned: #065f46;
   --banner-bg: #fef3c7;
   --banner-text: #78350f;
   /* The header bar: graphite in both themes, with white text and a gold accent on it. */
@@ -43,6 +45,8 @@
     --hairline: rgb(255 255 255 / 0.12);
     --accent: #ffd700;
     --loss: #f87171;
+    --injured: #fcd34d;
+    --returned: #6ee7b7;
     --banner-bg: #3b2a06;
     --banner-text: #fde68a;
     --bar: #15181c;
@@ -62,6 +66,8 @@
   --hairline: rgb(255 255 255 / 0.12);
   --accent: #ffd700;
   --loss: #f87171;
+  --injured: #fcd34d;
+  --returned: #6ee7b7;
   --banner-bg: #3b2a06;
   --banner-text: #fde68a;
   --bar: #15181c;
@@ -81,6 +87,8 @@
   --color-hairline: var(--hairline);
   --color-accent: var(--accent);
   --color-loss: var(--loss);
+  --color-injured: var(--injured);
+  --color-returned: var(--returned);
   --color-banner-bg: var(--banner-bg);
   --color-banner-text: var(--banner-text);
   --color-bar: var(--bar);

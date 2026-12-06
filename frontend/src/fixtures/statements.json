@@ -1,0 +1,233 @@
+[
+  {
+    "id": "ST-01",
+    "voice": "senator-example-one",
+    "date": "2024-03-02",
+    "quote": "The only realistic path is for Ukraine to accept the current lines.",
+    "where": "Example News interview",
+    "url": "https://example.org/statements/st-01",
+    "archiveUrl": "https://example.org/archive/st-01",
+    "category": "give-up-land",
+    "sample": true
+  },
+  {
+    "id": "ST-02",
+    "voice": "senator-example-one",
+    "date": "2025-02-11",
+    "quote": "We should stop sending aid until there is a deal.",
+    "where": "Example Forum speech",
+    "url": "https://example.org/statements/st-02",
+    "archiveUrl": "https://example.org/archive/st-02",
+    "category": "stop-aid",
+    "sample": true
+  },
+  {
+    "id": "ST-03",
+    "voice": "senator-example-one",
+    "date": "2026-11-25",
+    "quote": "Every new aid package only delays the inevitable.",
+    "where": "Example Broadcast Network show",
+    "url": "https://example.org/statements/st-03",
+    "archiveUrl": "https://example.org/archive/st-03",
+    "category": "stop-aid",
+    "sample": true
+  },
+  {
+    "id": "ST-04",
+    "voice": "dr-placeholder-analyst",
+    "date": "2024-07-19",
+    "quote": "The expansion of the alliance left Moscow no choice.",
+    "where": "Sample Wire opinion piece",
+    "url": "https://example.org/statements/st-04",
+    "archiveUrl": "https://example.org/archive/st-04",
+    "category": "kremlin-claim",
+    "sample": true
+  },
+  {
+    "id": "ST-05",
+    "voice": "dr-placeholder-analyst",
+    "date": "2026-06-03",
+    "quote": "The West provoked this war and keeps it going.",
+    "where": "Example News interview",
+    "url": "https://example.org/statements/st-05",
+    "archiveUrl": "https://example.org/archive/st-05",
+    "category": "blames-ukraine-or-west",
+    "sample": true
+  },
+  {
+    "id": "ST-06",
+    "voice": "professor-sample-one",
+    "date": "2024-05-08",
+    "quote": "Ukraine has never really been a separate nation.",
+    "where": "Example Forum speech",
+    "url": "https://example.org/statements/st-06",
+    "archiveUrl": "https://example.org/archive/st-06",
+    "category": "not-a-nation",
+    "sample": true
+  },
+  {
+    "id": "ST-07",
+    "voice": "professor-sample-one",
+    "date": "2025-09-14",
+    "quote": "The government there is not legitimate.",
+    "where": "Example Broadcast Network show",
+    "url": "https://example.org/statements/st-07",
+    "archiveUrl": "https://example.org/archive/st-07",
+    "category": "kremlin-claim",
+    "sample": true
+  },
+  {
+    "id": "ST-08",
+    "voice": "professor-sample-one",
+    "date": "2026-03-21",
+    "quote": "Sanctions have done more harm to us than to anyone else.",
+    "where": "Sample Wire opinion piece",
+    "url": "https://example.org/statements/st-08",
+    "archiveUrl": "https://example.org/archive/st-08",
+    "category": "other",
+    "sample": true
+  },
+  {
+    "id": "ST-09",
+    "voice": "minister-example-two",
+    "date": "2024-09-30",
+    "quote": "A ceasefire on today's lines is the price of peace.",
+    "where": "Example News interview",
+    "url": "https://example.org/statements/st-09",
+    "archiveUrl": "https://example.org/archive/st-09",
+    "category": "give-up-land",
+    "sample": true
+  },
+  {
+    "id": "ST-10",
+    "voice": "minister-example-two",
+    "date": "2026-11-29",
+    "quote": "The reports of strikes on homes cannot be trusted.",
+    "where": "Example Forum speech",
+    "url": "https://example.org/statements/st-10",
+    "archiveUrl": "https://example.org/archive/st-10",
+    "category": "denies-attacks",
+    "sample": true
+  },
+  {
+    "id": "ST-11",
+    "voice": "example-host-three",
+    "date": "2024-12-05",
+    "quote": "Those strikes hit military targets, whatever the pictures show.",
+    "where": "Example Broadcast Network show",
+    "url": "https://example.org/statements/st-11",
+    "archiveUrl": "https://example.org/archive/st-11",
+    "category": "denies-attacks",
+    "sample": true
+  },
+  {
+    "id": "ST-12",
+    "voice": "example-host-three",
+    "date": "2025-05-17",
+    "quote": "This war would have ended long ago without Western meddling.",
+    "where": "Sample Wire opinion piece",
+    "url": "https://example.org/statements/st-12",
+    "archiveUrl": "https://example.org/archive/st-12",
+    "category": "blames-ukraine-or-west",
+    "sample": true
+  },
+  {
+    "id": "ST-13",
+    "voice": "example-host-three",
+    "date": "2025-11-02",
+    "quote": "Not one more cent should go overseas.",
+    "where": "Example News interview",
+    "url": "https://example.org/statements/st-13",
+    "archiveUrl": "https://example.org/archive/st-13",
+    "category": "stop-aid",
+    "sample": true
+  },
+  {
+    "id": "ST-14",
+    "voice": "example-host-three",
+    "date": "2026-07-08",
+    "quote": "It is an artificial country drawn on a map.",
+    "where": "Example Forum speech",
+    "url": "https://example.org/statements/st-14",
+    "archiveUrl": "https://example.org/archive/st-14",
+    "category": "not-a-nation",
+    "sample": true
+  },
+  {
+    "id": "ST-15",
+    "voice": "example-advocate-four",
+    "date": "2025-03-27",
+    "quote": "Peace means accepting that some land will change hands.",
+    "where": "Example Broadcast Network show",
+    "url": "https://example.org/statements/st-15",
+    "archiveUrl": "https://example.org/archive/st-15",
+    "category": "give-up-land",
+    "sample": true
+  },
+  {
+    "id": "ST-16",
+    "voice": "example-advocate-four",
+    "date": "2026-10-12",
+    "quote": "Sending weapons only prolongs the killing.",
+    "where": "Sample Wire opinion piece",
+    "url": "https://example.org/statements/st-16",
+    "archiveUrl": "https://example.org/archive/st-16",
+    "category": "stop-aid",
+    "sample": true
+  },
+  {
+    "id": "ST-17",
+    "voice": "representative-example-five",
+    "date": "2024-04-22",
+    "quote": "The people in those regions voted to leave.",
+    "where": "Example News interview",
+    "url": "https://example.org/statements/st-17",
+    "archiveUrl": "https://example.org/archive/st-17",
+    "category": "kremlin-claim",
+    "sample": true
+  },
+  {
+    "id": "ST-18",
+    "voice": "representative-example-five",
+    "date": "2025-08-09",
+    "quote": "We have bigger problems at home to deal with.",
+    "where": "Example Forum speech",
+    "url": "https://example.org/statements/st-18",
+    "archiveUrl": "https://example.org/archive/st-18",
+    "category": "other",
+    "sample": true
+  },
+  {
+    "id": "ST-19",
+    "voice": "representative-example-five",
+    "date": "2026-09-15",
+    "quote": "Our own leaders started this by pushing too far.",
+    "where": "Example Broadcast Network show",
+    "url": "https://example.org/statements/st-19",
+    "archiveUrl": "https://example.org/archive/st-19",
+    "category": "blames-ukraine-or-west",
+    "sample": true
+  },
+  {
+    "id": "ST-20",
+    "voice": "example-writer-six",
+    "date": "2025-06-30",
+    "quote": "Civilian deaths are the unavoidable cost of any war.",
+    "where": "Sample Wire opinion piece",
+    "url": "https://example.org/statements/st-20",
+    "archiveUrl": "https://example.org/archive/st-20",
+    "category": "denies-attacks",
+    "sample": true
+  },
+  {
+    "id": "ST-21",
+    "voice": "example-writer-six",
+    "date": "2026-11-18",
+    "quote": "The invasion was a defensive operation.",
+    "where": "Example News interview",
+    "url": "https://example.org/statements/st-21",
+    "archiveUrl": "https://example.org/archive/st-21",
+    "category": "kremlin-claim",
+    "sample": true
+  }
+]

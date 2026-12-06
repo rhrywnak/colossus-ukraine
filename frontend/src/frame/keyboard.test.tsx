@@ -1,7 +1,7 @@
 import { act, renderHook, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { renderAt } from "../test/renderAt.tsx";
+import { homeLoaded, renderAt } from "../test/renderAt.tsx";
 import { useScrolled } from "./useScrolled.ts";
 
 /** What a screen reader would call the focused element. */
@@ -11,8 +11,8 @@ function focusedName(): string {
 }
 
 describe("keyboard alone", () => {
-  it("reaches every link and the theme switch, in reading order", async () => {
-    const { user } = renderAt("/");
+  it("reaches the frame's links and the theme switch, in reading order", async () => {
+    const { user } = renderAt("/record");
     const order: string[] = [];
     for (let i = 0; i < 12; i += 1) {
       await user.tab();
@@ -52,6 +52,22 @@ describe("keyboard alone", () => {
     const main = screen.getByRole("main");
     expect(main.id).toBe("content");
     expect(main.tabIndex).toBe(-1);
+  });
+});
+
+describe("keyboard alone on Home", () => {
+  it("reaches every link on Home, in reading order", async () => {
+    const { user } = renderAt("/");
+    await homeLoaded();
+    const everyStop = [...document.querySelectorAll("a[href], button")];
+    // 9 frame stops, 8 counters, 3 + 3 cards, 3 "all …" links, 3 footer links.
+    expect(everyStop).toHaveLength(29);
+    const reached: Element[] = [];
+    for (let i = 0; i < everyStop.length; i += 1) {
+      await user.tab();
+      if (document.activeElement) reached.push(document.activeElement);
+    }
+    expect(reached).toEqual(everyStop);
   });
 });
 

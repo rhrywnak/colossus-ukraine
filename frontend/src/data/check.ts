@@ -1,0 +1,246 @@
+import type { Category, Counter, Figure, Hold, Source, Statement, Strike, Voice } from "./types.ts";
+
+/**
+ * The checks every record passes before a page sees it, as `fetchHealth` checks the backend's
+ * answer. Each one either returns a typed record or throws an Error that names the record and
+ * the field, so a bad record shows as a section's error line and never as `undefined` on screen.
+ *
+ * A `Fields` is one raw record; `field(name)` reads a value and says where it came from.
+ */
+class Fields {
+  private readonly values: Record<string, unknown>;
+  private readonly name: string;
+
+  constructor(raw: unknown, name: string) {
+    this.name = name;
+    if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+      throw new Error(`${name} is not a record`);
+    }
+    // The one cast: `raw` has just been checked to be a plain object.
+    this.values = raw as Record<string, unknown>;
+  }
+
+  fail(field: string, what: string): never {
+    throw new Error(`${this.name}: ${field} ${what}`);
+  }
+
+  has(field: string): boolean {
+    return this.values[field] !== undefined;
+  }
+
+  raw(field: string): unknown {
+    return this.values[field];
+  }
+
+  text(field: string): string {
+    const value = this.values[field];
+    if (typeof value !== "string") this.fail(field, "is not text");
+    return value;
+  }
+
+  /** Text that may be absent; empty text counts as absent. */
+  optionalText(field: string): string | undefined {
+    return this.has(field) && this.text(field) !== "" ? this.text(field) : undefined;
+  }
+
+  pattern(field: string, shape: RegExp, what: string): string {
+    const value = this.text(field);
+    if (!shape.test(value)) this.fail(field, `is not ${what}`);
+    return value;
+  }
+
+  count(field: string): number {
+    const value = this.values[field];
+    if (typeof value !== "number" || !Number.isInteger(value) || value < 0) {
+      this.fail(field, "is not a whole number");
+    }
+    return value;
+  }
+
+  date(field: string): string {
+    const value = this.text(field);
+    if (!isIsoDate(value)) this.fail(field, "is not a date (YYYY-MM-DD)");
+    return value;
+  }
+
+  url(field: string): string {
+    return this.pattern(field, /^https:\/\/\S+$/, "an https link");
+  }
+
+  /** A link that may be absent; empty text counts as absent. */
+  optionalUrl(field: string): string | undefined {
+    return this.optionalText(field) === undefined ? undefined : this.url(field);
+  }
+
+  flag(field: string): boolean {
+    const value = this.values[field];
+    if (typeof value !== "boolean") this.fail(field, "is not true or false");
+    return value;
+  }
+
+  list(field: string): unknown[] {
+    const value = this.values[field];
+    if (!Array.isArray(value)) this.fail(field, "is not a list");
+    return value;
+  }
+
+  /** A key that must name one of `known`. */
+  category(field: string, known: Category[]): Category {
+    const key = this.text(field);
+    const found = known.find((category) => category.key === key);
+    if (found === undefined) this.fail(field, `"${key}" is not a known category`);
+    return found;
+  }
+}
+
+/** True for a real calendar date written `YYYY-MM-DD` (not 2025-02-30). */
+export function isIsoDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(value);
+}
+
+/** Checks a list from the data source, record by record. */
+export function checkList<T>(raw: unknown, what: string, check: (item: unknown, index: number) => T): T[] {
+  if (!Array.isArray(raw)) throw new Error(`the ${what} are not a list`);
+  return raw.map(check);
+}
+
+export function checkCategory(raw: unknown, index: number): Category {
+  const f = new Fields(raw, `category ${String(index + 1)}`);
+  return { key: f.text("key"), label: f.text("label") };
+}
+
+export function checkSource(raw: unknown, owner: string): Source {
+  const f = new Fields(raw, `a source of ${owner}`);
+  return {
+    outlet: f.text("outlet"),
+    url: f.url("url"),
+    published: f.date("published"),
+    archiveUrl: f.optionalUrl("archiveUrl"),
+    language: f.text("language"),
+  };
+}
+
+export function checkStrike(raw: unknown, categories: Category[]): Strike {
+  const id = new Fields(raw, "a strike").pattern("id", /^S-\d{4}-\d{4}-\d{2}$/, "a strike id");
+  const f = new Fields(raw, `strike ${id}`);
+  return {
+    id,
+    date: f.date("date"),
+    town: f.text("town"),
+    region: f.text("region"),
+    category: f.category("category", categories),
+    weapon: f.optionalText("weapon"),
+    killed: f.count("killed"),
+    injured: f.count("injured"),
+    children: f.count("children"),
+    summary: f.text("summary"),
+    sources: f.list("sources").map((source) => checkSource(source, `strike ${id}`)),
+    sample: f.flag("sample"),
+  };
+}
+
+export function checkHold(raw: unknown): Hold {
+  const id = new Fields(raw, "a hold").pattern("id", /^H-\d{2,}$/, "a hold id");
+  const f = new Fields(raw, `hold ${id}`);
+  const heldSince = f.date("heldSince");
+  const releasedOn = f.has("releasedOn") ? f.date("releasedOn") : undefined;
+  if (releasedOn !== undefined && releasedOn < heldSince) f.fail("releasedOn", "is before heldSince");
+  return {
+    id,
+    what: f.text("what"),
+    amount: f.optionalText("amount"),
+    approvedBy: f.text("approvedBy"),
+    approvedOn: f.date("approvedOn"),
+    paidBy: f.text("paidBy"),
+    heldBy: f.text("heldBy"),
+    heldSince,
+    releasedOn,
+    summary: f.text("summary"),
+    sources: f.list("sources").map((source) => checkSource(source, `hold ${id}`)),
+    sample: f.flag("sample"),
+  };
+}
+
+export function checkVoice(raw: unknown, roles: Category[]): Voice {
+  const slug = new Fields(raw, "a public voice").pattern("slug", /^[a-z0-9]+(-[a-z0-9]+)*$/, "a slug");
+  const f = new Fields(raw, `public voice ${slug}`);
+  return {
+    slug,
+    name: f.text("name"),
+    role: f.category("role", roles),
+    country: f.text("country"),
+    organisation: f.text("organisation"),
+    description: f.text("description"),
+    reply: f.text("reply"),
+    sample: f.flag("sample"),
+  };
+}
+
+export function checkStatement(raw: unknown, categories: Category[], voices: Voice[]): Statement {
+  const id = new Fields(raw, "a statement").pattern("id", /^ST-\d{2,}$/, "a statement id");
+  // Typed explicitly so that `f.fail(...)`, which never returns, narrows `voice` below.
+  const f: Fields = new Fields(raw, `statement ${id}`);
+  const slug = f.text("voice");
+  const voice = voices.find((v) => v.slug === slug);
+  if (voice === undefined) f.fail("voice", `"${slug}" is not a known public voice`);
+  return {
+    id,
+    voice: { slug: voice.slug, name: voice.name, role: voice.role },
+    date: f.date("date"),
+    quote: f.text("quote"),
+    where: f.text("where"),
+    url: f.url("url"),
+    archiveUrl: f.optionalUrl("archiveUrl"),
+    category: f.category("category", categories),
+    sample: f.flag("sample"),
+  };
+}
+
+function checkFigure(raw: unknown, name: string): Figure {
+  const f = new Fields(raw, name);
+  return { value: f.count("value"), unit: f.text("unit") };
+}
+
+/**
+ * A counter shows a figure only with its source and date. One with no official figure has none
+ * of the three, and no second figure either; anything in between is refused.
+ */
+export function checkCounter(raw: unknown): Counter {
+  const key = new Fields(raw, "a counter").text("key");
+  const f = new Fields(raw, `counter ${key}`);
+  const base = { key, label: f.text("label"), // Starts with one slash: "//host" would be read as another site.
+    link: f.pattern("link", /^\/(?!\/)\S*$/, "a page of this site"), sample: f.flag("sample") };
+  if (!f.has("figure")) {
+    for (const field of ["second", "source", "asOf"]) {
+      if (f.has(field)) f.fail(field, "is given without a figure");
+    }
+    return base;
+  }
+  if (!f.has("source")) f.fail("source", "is missing: a figure needs its source");
+  if (!f.has("asOf")) f.fail("asOf", "is missing: a figure needs its date");
+  const source = new Fields(f.raw("source"), `counter ${key}'s source`);
+  return {
+    ...base,
+    figure: checkFigure(f.raw("figure"), `counter ${key}'s figure`),
+    second: f.has("second") ? checkFigure(f.raw("second"), `counter ${key}'s second figure`) : undefined,
+    source: { name: source.text("name"), url: source.url("url") },
+    asOf: f.date("asOf"),
+  };
+}
+
+/** The categories file: strike categories, statement categories and voice roles. */
+export function checkCategories(raw: unknown): Record<"strike" | "statement" | "role", Category[]> {
+  const f = new Fields(raw, "the categories");
+  return {
+    strike: checkList(f.raw("strike"), "strike categories", checkCategory),
+    statement: checkList(f.raw("statement"), "statement categories", checkCategory),
+    role: checkList(f.raw("role"), "voice roles", checkCategory),
+  };
+}
+
+export function checkMeta(raw: unknown): { date: string; sample: boolean } {
+  const f = new Fields(raw, "the data set");
+  return { date: f.date("dataAsOf"), sample: f.flag("sample") };
+}
