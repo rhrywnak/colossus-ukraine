@@ -1,0 +1,12 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+# Code standard v2.2 §2.4 function limit (soft): above it the function carries
+# #[expect(clippy::too_many_lines, reason = "...")] and the review judges the reason.
+too-many-lines-threshold = 50
+# Code standard v2.2 §2.5: only src/config.rs reads the environment.
+disallowed-methods = [
+    { path = "std::env::var", reason = "read configuration in src/config.rs only" },
+    { path = "std::env::var_os", reason = "read configuration in src/config.rs only" },
+]

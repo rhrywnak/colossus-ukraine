@@ -1,0 +1,56 @@
+[package]
+name = "colossus-ukraine-backend"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "The Living Ledger — Ukraine: backend service"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rhrywnak/colossus-ukraine"
+publish = false
+
+# ## Rust Learning: why so few dependencies
+#
+# The walking skeleton only answers /health. Each crate arrives with the first feature that
+# needs it (sqlx with the first table, colossus-auth with the editing side), so nothing here
+# is "for later". Versions are pinned the way colossus-lantern pins them.
+[dependencies]
+axum = "0.8.9"
+serde = { version = "1.0.229", features = ["derive"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "net", "signal"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+serde_json = "1.0.154"
+tower = { version = "0.5.3", features = ["util"] }
+
+[lints.rust]
+missing_docs = "warn"
+unreachable_pub = "warn"
+unsafe_code = "forbid"
+
+# Code standard v2.3 §2.11, as colossus-lantern; CI turns every warning into an error.
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+cast_possible_truncation = "warn"
+dbg_macro = "warn"
+expect_used = "warn"
+indexing_slicing = "warn"
+panic = "warn"
+print_stderr = "warn"
+print_stdout = "warn"
+todo = "warn"
+too_many_lines = "warn"
+unimplemented = "warn"
+unwrap_used = "warn"
+wildcard_enum_match_arm = "warn"
+wildcard_imports = "warn"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+strip = true

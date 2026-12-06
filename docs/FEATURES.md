@@ -1,0 +1,19 @@
+# Features
+
+Each feature: what it does, the check that says it is done, and its state
+(planned → built → passing). Built means Claude Code checked it; passing means the primary user
+tried it and agreed. Order follows the goal page (`~/Documents/colossus-ukraine/UKRAINE_GOAL_v1`).
+
+| # | Feature | Done when | State |
+|---|---|---|---|
+| F0 | Walking skeleton | `dev-local.sh start` opens a page with the site's name and the backend's release; all checks pass | built |
+| F1 | Content files and their checks | A strike in `content/` with fewer than two sources from different outlets fails `cargo test` with a sentence naming the file | planned |
+| F2 | The Record | The list shows each strike (date, place, what was hit, toll), newest first; each opens its own page with its sources and archive links | planned |
+| F3 | Human Cost counters | Home shows the eight counters, each with figure, source link and as-of date, all from `content/` | planned |
+| F4 | Withheld | Each hold shows what, who approved, who paid, who holds it, since when, with sources; a clock counts its days | planned |
+| F5 | Public Voices | People listed by country, role and category; a person page shows each statement verbatim, dated, linked and archived | planned |
+| F6 | The Changing Story | Russian justifications in date order, each sourced; a statement that echoes one links to it and back | planned |
+| F7 | About | Publisher, how facts are checked, how to report an error | planned |
+| F8 | First DEV deploy | After the court date: the site runs on colossus-dev-app1 by the Semaphore template | planned |
+
+The first set of real strikes and people for F2 and F5: the primary user chooses (open).

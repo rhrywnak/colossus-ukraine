@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/*
+ * The Living Ledger's colours, carried over from the v6 mockup: archival paper, ink, and the
+ * flag's blue and gold. Pages use these names (bg-paper, text-ink, …), never raw hex values.
+ * When the page frame moves to @colossus/web, these map onto its tokens.
+ */
+@theme {
+  --color-paper: #f8f7f4;
+  --color-paper-dark: #0b0e14;
+  --color-ink: #14181f;
+  --color-ink-muted: #525866;
+  --color-hairline: #e2dfd7;
+  --color-flag-blue: #0057b7;
+  --color-flag-gold: #ffd700;
+  --font-serif: "Newsreader", Georgia, serif;
+}

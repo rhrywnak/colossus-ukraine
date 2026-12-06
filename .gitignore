@@ -1,0 +1,29 @@
+# Rust
+backend/target/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+
+# Secrets and local env
+.env
+.env.*
+*.token
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# scripts/dev-local.sh run files
+.dev-local*/
+CLAUDE.local.md
+.claude/settings.local.json
+__pycache__/
+
+# cargo-mutants reports: local output, never committed
+mutants.out*/

@@ -1,0 +1,31 @@
+# cargo-deny policy: https://embarkstudios.github.io/cargo-deny/
+# Copied from colossus-lantern, without Lantern's advisory exceptions.
+
+[graph]
+all-features = true
+targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin"]
+
+[advisories]
+version = 2
+yanked = "deny"
+# Every exception names the crate that pulls it in and is rechecked at that crate's next upgrade.
+ignore = []
+
+[licenses]
+version = 2
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "Zlib",
+  "MPL-2.0",
+]
+confidence-threshold = 0.8
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "warn"
