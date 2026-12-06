@@ -92,5 +92,36 @@
       "key": "advocate",
       "label": "Advocate"
     }
+  ],
+  "strikeFilter": [
+    {
+      "key": "children",
+      "label": "Children",
+      "children": true
+    },
+    {
+      "key": "homes",
+      "label": "Homes",
+      "categories": [
+        "homes"
+      ]
+    },
+    {
+      "key": "hospitals-schools",
+      "label": "Hospitals and schools",
+      "categories": [
+        "hospital",
+        "school"
+      ]
+    },
+    {
+      "key": "power-heat-water",
+      "label": "Power, heat and water",
+      "categories": [
+        "power",
+        "heat",
+        "water"
+      ]
+    }
   ]
 }

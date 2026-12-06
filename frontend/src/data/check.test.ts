@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkCounter, checkHold, checkStrike, isIsoDate } from "./check.ts";
+import { checkCounter, checkHold, checkStrike, checkStrikeFilter, checkStrikeFilters, isIsoDate } from "./check.ts";
 
 const HOMES = [{ key: "homes", label: "Homes" }];
 
@@ -108,5 +108,52 @@ describe("checkHold", () => {
       sample: true,
     };
     expect(() => checkHold(raw)).toThrow("hold H-01: releasedOn is before heldSince");
+  });
+});
+
+describe("checkStrikeFilter", () => {
+  const CARE = [
+    { key: "hospital", label: "Hospital" },
+    { key: "school", label: "School" },
+  ];
+
+  it("reads a filter by categories, and one by children", () => {
+    expect(checkStrikeFilter({ key: "care", label: "Care", categories: ["hospital", "school"] }, CARE)).toEqual({
+      key: "care",
+      label: "Care",
+      categories: ["hospital", "school"],
+      children: false,
+    });
+    expect(checkStrikeFilter({ key: "children", label: "Children", children: true }, CARE)).toEqual({
+      key: "children",
+      label: "Children",
+      categories: [],
+      children: true,
+    });
+  });
+
+  it.each([
+    [{ key: "care", label: "Care", categories: ["castle"] }, 'strike filter care: categories has "castle", which is not a strike category'],
+    [{ key: "care", label: "Care", categories: [3] }, 'strike filter care: categories has "3", which is not a strike category'],
+    [{ key: "care", label: "Care", categories: [] }, "strike filter care: categories are empty and children is not true"],
+    [{ key: "care", label: "Care", children: false }, "strike filter care: categories are empty and children is not true"],
+    [{ key: "care", categories: ["school"] }, "strike filter care: label is not text"],
+  ])("refuses %o, naming the filter and field", (raw, message) => {
+    expect(() => checkStrikeFilter(raw, CARE)).toThrow(message);
+  });
+});
+
+describe("checkStrikeFilters", () => {
+  const strike = [{ key: "homes", label: "Homes" }];
+  const homes = { key: "homes", label: "Homes", categories: ["homes"] };
+
+  it("refuses two filters with one key", () => {
+    expect(() => checkStrikeFilters({ strike, strikeFilter: [homes, homes] })).toThrow(
+      "strike filter homes: key is used twice",
+    );
+  });
+
+  it("reads the filters without needing the other category lists", () => {
+    expect(checkStrikeFilters({ strike, strikeFilter: [homes] })).toHaveLength(1);
   });
 });

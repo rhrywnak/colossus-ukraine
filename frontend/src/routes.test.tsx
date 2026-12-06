@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { pageHeading, renderAt } from "./test/renderAt.tsx";
@@ -17,7 +17,7 @@ const NAV = [
 /** Every address the site answers, with the heading and tab title it shows. */
 const PAGES = [
   ...NAV.map(({ path, heading }) => ({ path, heading })),
-  { path: "/record/S-2026-0101-01", heading: "Strike" },
+  { path: "/record/S-2026-1128-01", heading: "Sample Town D, 28 November 2026" },
   { path: "/withheld/H-01", heading: "Withheld support" },
   { path: "/voices/example-one", heading: "Public voice" },
 ];
@@ -44,7 +44,7 @@ describe("the nav", () => {
   });
 
   it("marks The Record on a strike's page", () => {
-    renderAt("/record/S-2026-0101-01");
+    renderAt("/record/S-2026-1128-01");
     expect(currentLinks()).toEqual(["The Record"]);
   });
 
@@ -58,16 +58,20 @@ describe("the nav", () => {
 describe("every address", () => {
   it.each(PAGES)("$path opens straight from its address, with its tab title", async ({ path, heading }) => {
     renderAt(path);
+    // A strike's page names it once its data is in.
+    await screen.findByRole("heading", { level: 1, name: heading });
     expect(pageHeading()).toBe(heading);
     // Home's heading is the opening line; its tab title is the site's name alone.
     const title = heading === HOME ? "The Living Ledger" : `${heading} — The Living Ledger`;
-    await screen.findByRole("heading", { level: 1 });
-    expect(document.title).toBe(title);
+    // The page sets the tab title in an effect, just after its heading is on screen.
+    await waitFor(() => {
+      expect(document.title).toBe(title);
+    });
   });
 
-  it.each(["/no-such-page", "/record/S-1/extra"])("%s shows the not-found page", async (path) => {
+  it.each(["/no-such-page", "/record/S-1/extra", "/record/S-1999-0101-01"])("%s shows the not-found page", async (path) => {
     const { router, user } = renderAt(path);
-    expect(pageHeading()).toBe("Page not found");
+    await screen.findByRole("heading", { level: 1, name: "Page not found" });
     expect(screen.getByRole("navigation", { name: "Main" })).toBeTruthy();
     await user.click(screen.getByRole("link", { name: "Go to the home page" }));
     expect(router.state.location.pathname).toBe("/");
@@ -83,6 +87,28 @@ describe("the sample banner", () => {
   it.each(["/about", "/no-such-page"])("is not on %s", (path) => {
     renderAt(path);
     expect(screen.queryByText(BANNER)).toBeNull();
+  });
+
+  it("is not on the not-found page for an unknown strike, and comes back on the next strike", async () => {
+    const { user } = renderAt("/record/S-1999-0101-01");
+    await screen.findByRole("heading", { level: 1, name: "Page not found" });
+    // The page tells the frame once it has rendered, so the banner goes one render later.
+    await waitFor(() => {
+      expect(screen.queryByText(BANNER)).toBeNull();
+    });
+    await user.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "The Record" }));
+    await screen.findByText("Showing 12 strikes");
+    expect(screen.getByText(BANNER)).toBeTruthy();
+  });
+
+  it("comes back when the reader goes straight from an unknown strike to a real one", async () => {
+    const { router } = renderAt("/record/S-1999-0101-01");
+    await screen.findByRole("heading", { level: 1, name: "Page not found" });
+    // Same route, new :id (as the browser's back and forward do): the old "not found" must not
+    // be shown, or reported, under the new address.
+    await act(() => router.navigate("/record/S-2026-1128-01"));
+    await screen.findByRole("heading", { level: 1, name: "Sample Town D, 28 November 2026" });
+    expect(screen.getByText(BANNER)).toBeTruthy();
   });
 });
 

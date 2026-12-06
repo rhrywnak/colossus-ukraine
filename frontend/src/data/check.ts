@@ -1,4 +1,4 @@
-import type { Category, Counter, Figure, Hold, Source, Statement, Strike, Voice } from "./types.ts";
+import type { Category, Counter, Figure, Hold, Source, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
 
 /**
  * The checks every record passes before a page sees it, as `fetchHealth` checks the backend's
@@ -230,6 +230,26 @@ export function checkCounter(raw: unknown): Counter {
   };
 }
 
+/**
+ * One of the Record's filters. Every category it names must be a strike category, and it must
+ * cover something: some categories, or the strikes with children hurt.
+ */
+export function checkStrikeFilter(raw: unknown, categories: Category[]): StrikeFilter {
+  const key = new Fields(raw, "a strike filter").text("key");
+  // Typed explicitly so that `f.fail(...)`, which never returns, narrows `category` below.
+  const f: Fields = new Fields(raw, `strike filter ${key}`);
+  const covers: string[] = [];
+  for (const category of f.has("categories") ? f.list("categories") : []) {
+    if (typeof category !== "string" || !categories.some((known) => known.key === category)) {
+      f.fail("categories", `has "${String(category)}", which is not a strike category`);
+    }
+    covers.push(category);
+  }
+  const children = f.has("children") && f.flag("children");
+  if (covers.length === 0 && !children) f.fail("categories", "are empty and children is not true");
+  return { key, label: f.text("label"), categories: covers, children };
+}
+
 /** The categories file: strike categories, statement categories and voice roles. */
 export function checkCategories(raw: unknown): Record<"strike" | "statement" | "role", Category[]> {
   const f = new Fields(raw, "the categories");
@@ -238,6 +258,23 @@ export function checkCategories(raw: unknown): Record<"strike" | "statement" | "
     statement: checkList(f.raw("statement"), "statement categories", checkCategory),
     role: checkList(f.raw("role"), "voice roles", checkCategory),
   };
+}
+
+/**
+ * The Record's filters, from the categories file. Checked on their own, so a bad filter row only
+ * stops the Record's pills, not every list that reads the categories. Keys must be unique: each
+ * is a pill's URL value.
+ */
+export function checkStrikeFilters(raw: unknown): StrikeFilter[] {
+  const f = new Fields(raw, "the categories");
+  const strike = checkList(f.raw("strike"), "strike categories", checkCategory);
+  const filters = checkList(f.raw("strikeFilter"), "strike filters", (item) => checkStrikeFilter(item, strike));
+  const seen = new Set<string>();
+  for (const filter of filters) {
+    if (seen.has(filter.key)) throw new Error(`strike filter ${filter.key}: key is used twice`);
+    seen.add(filter.key);
+  }
+  return filters;
 }
 
 export function checkMeta(raw: unknown): { date: string; sample: boolean } {

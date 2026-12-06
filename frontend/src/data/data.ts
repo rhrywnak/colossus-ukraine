@@ -6,10 +6,11 @@ import {
   checkMeta,
   checkStatement,
   checkStrike,
+  checkStrikeFilters,
   checkVoice,
 } from "./check.ts";
 import { loadSample, type Loader } from "./sample.ts";
-import type { Counter, DataDate, Hold, Statement, Strike, Voice } from "./types.ts";
+import type { Counter, DataDate, Hold, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
 
 /**
  * The site's data, by the names the real API calls will have (`listStrikes()`,
@@ -28,6 +29,11 @@ export async function listStrikes(load: Loader = loadSample): Promise<Strike[]> 
 /** One strike by its id, or `null` when there is none. */
 export async function getStrike(id: string, load: Loader = loadSample): Promise<Strike | null> {
   return (await listStrikes(load)).find((strike) => strike.id === id) ?? null;
+}
+
+/** The Record's filters after "All", in the order its pills show them. */
+export async function listStrikeFilters(load: Loader = loadSample): Promise<StrikeFilter[]> {
+  return checkStrikeFilters((await load()).categories);
 }
 
 export async function listHolds(load: Loader = loadSample): Promise<Hold[]> {

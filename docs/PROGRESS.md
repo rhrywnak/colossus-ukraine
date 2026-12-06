@@ -3,6 +3,8 @@
 Two lines per session, newest first: what was done, what is next.
 
 ## 2026-12-06
+- Done: R3 The Record and a strike page (branch r3-record): filter and year pills from data, kept in the URL; strike pages with sources and the one-source note; Home counter footnotes on two lines.
+- Next: the architect checks /record and a strike page in both themes, then the primary user merges r3-record; then R4 (Withheld).
 - Done: R2 Home with the sample-data layer (branch r2-home): fixtures in src/fixtures/, checked data layer in src/data/, five Home sections, "Data as of" in the footer.
 - Next: the primary user checks Home in both themes and merges r2-home; then R3 (The Record), which must honour `/record?filter=children`.
 - Done: R1 look applied (graphite bar with the flag, Inter Tight headings, Graphite dark mode); Source Serif 4 removed.

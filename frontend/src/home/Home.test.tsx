@@ -55,7 +55,12 @@ describe("Home: the Human Cost", () => {
       } else {
         for (const text of shows) expect(card.textContent).toContain(text);
         expect(card.textContent).not.toContain("No source yet");
+        // The footnote: the source on one line, the date on the next, no separator dot.
+        const [source, date] = shows.slice(-2);
+        const lines = [...(card.lastElementChild?.children ?? [])].map((line) => line.textContent);
+        expect(lines).toEqual([source, `${date ?? ""} →`]);
       }
+      expect(card.textContent).not.toContain("·");
     });
   });
 

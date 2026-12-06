@@ -12,7 +12,8 @@ function focusedName(): string {
 
 describe("keyboard alone", () => {
   it("reaches the frame's links and the theme switch, in reading order", async () => {
-    const { user } = renderAt("/record");
+    // A page with no links of its own, so the frame's stops run straight into the footer's.
+    const { user } = renderAt("/withheld");
     const order: string[] = [];
     for (let i = 0; i < 12; i += 1) {
       await user.tab();

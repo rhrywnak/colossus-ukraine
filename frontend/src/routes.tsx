@@ -5,13 +5,15 @@ import { Home } from "./home/Home.tsx";
 import { About } from "./pages/About.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
 import { Placeholder } from "./pages/Placeholder.tsx";
+import { Record } from "./record/Record.tsx";
+import { StrikePage } from "./record/StrikePage.tsx";
 
 /** Pages that will show sample data (R2–R6) carry the sample banner from now on. */
 const sample = { sample: true } satisfies PageHandle;
 
 /**
  * Every page of the site, by address, inside the shared frame (`Layout`). Each placeholder is
- * replaced by its real page in R3–R7 (Home arrived in R2); the addresses stay. `*` catches every other address.
+ * replaced by its real page in R4–R7 (Home arrived in R2, the Record in R3); the addresses stay. `*` catches every other address.
  */
 export const routes: RouteObject[] = [
   {
@@ -25,17 +27,12 @@ export const routes: RouteObject[] = [
       {
         path: "record",
         handle: sample,
-        element: (
-          <Placeholder
-            title="The Record"
-            line="Attacks on civilians, each confirmed by at least two independent sources."
-          />
-        ),
+        element: <Record />,
       },
       {
         path: "record/:id",
         handle: sample,
-        element: <Placeholder title="Strike" line="One attack on civilians, with its sources." />,
+        element: <StrikePage />,
       },
       {
         path: "withheld",

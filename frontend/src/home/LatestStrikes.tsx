@@ -2,12 +2,13 @@ import { Link } from "react-router";
 
 import { listStrikes } from "../data/data.ts";
 import { confirmed, newest } from "../data/select.ts";
-import { formatCount, formatDate } from "../data/time.ts";
+import { formatDate } from "../data/time.ts";
 import type { Strike } from "../data/types.ts";
 import { useLoad } from "../data/useLoad.ts";
 import { CARD_LINK, MONO_LABEL } from "../ui/card.ts";
 import { HomeSection } from "../ui/HomeSection.tsx";
 import { Loaded } from "../ui/Loaded.tsx";
+import { StrikeToll } from "../ui/StrikeToll.tsx";
 
 /** The three newest strikes with two sources (decision D1: a one-source strike is not on Home). */
 const loadLatest = async (): Promise<Strike[]> => newest((await listStrikes()).filter(confirmed), 3);
@@ -24,15 +25,7 @@ function StrikeCard({ strike }: { strike: Strike }) {
       </span>
       <span className={MONO_LABEL}>{strike.category.label}</span>
       {/* The toll sits on the card's bottom line, level across a row of cards. */}
-      <span className="mt-auto pt-1 text-sm">
-        <span className="text-loss">
-          <span className="font-serif text-xl font-bold">{formatCount(strike.killed)}</span> killed
-        </span>{" "}
-        ·{" "}
-        <span className="text-injured">
-          <span className="font-serif text-xl font-bold">{formatCount(strike.injured)}</span> injured
-        </span>
-      </span>
+      <StrikeToll strike={strike} className="mt-auto pt-1" />
     </Link>
   );
 }

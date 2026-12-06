@@ -47,7 +47,10 @@ const PAIRS: [string, string, number][] = [
   ["returned", "returned-bg", 4.5],
   ["returned", "card", 4.5],
   ["banner-text", "banner-bg", 4.5],
-  ["accent", "card", 3],
+  // Accent links on cards (a strike page's sources), which also covers the hover border and the
+  // focus ring on a card; and the current pill's text, the card colour on the accent fill.
+  ["accent", "card", 4.5],
+  ["card", "accent", 4.5],
   // The header bar: wordmark, nav and switch text, then the current-page underline and the
   // focus ring, which use the bar's gold in both themes.
   ["on-bar", "bar", 4.5],

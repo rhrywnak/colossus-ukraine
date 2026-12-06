@@ -16,7 +16,6 @@ export const NO_FIGURE =
  */
 const CARD = `${CARD_SURFACE} row-span-3 grid grid-rows-subgrid gap-y-0`;
 
-
 /**
  * One Human Cost counter in the v6 demo's style: mono label, serif figure in loss red, a tinted
  * mono pill for the second figure, a mono footnote. The whole card links to the page that holds
@@ -31,7 +30,7 @@ export function CounterCard({ counter }: { counter: Counter }) {
     <Link to={counter.link} className={CARD}>
       <span className={MONO_LABEL}>{counter.label}</span>
       {figure === undefined ? (
-        <span className="mt-2.5 text-sm text-muted">{NO_FIGURE}</span>
+        <span className="mt-2.5 text-[13px] leading-snug text-muted">{NO_FIGURE}</span>
       ) : (
         <span className="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="font-serif text-3xl font-bold text-loss">{formatCount(figure)}</span>
@@ -42,9 +41,10 @@ export function CounterCard({ counter }: { counter: Counter }) {
           )}
         </span>
       )}
-      {/* "{source} · {date} →", wrapping between words but never inside the date or before the arrow. */}
-      <span className="mt-3 self-end font-mono text-[11px] text-muted">
-        {sourced && <>{source.name} · </>}
+      {/* The source on one line and the date on the next, so no separator is left dangling where
+          a line wraps; the date never breaks, nor falls apart from its arrow. */}
+      <span className="mt-3 flex flex-col self-end font-mono text-[11px] text-muted">
+        {sourced && <span>{source.name}</span>}
         <span className="whitespace-nowrap">
           {sourced ? formatDate(asOf) : "No source yet"} <span aria-hidden="true">→</span>
         </span>

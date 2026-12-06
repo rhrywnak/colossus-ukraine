@@ -10,6 +10,18 @@ export interface Category {
   label: string;
 }
 
+/**
+ * One of the Record's filters (a pill after "All"): the strike categories it covers, or, for
+ * "Children", every strike in which children were killed or injured. Which categories a pill
+ * covers is data, so a new grouping needs no code.
+ */
+export interface StrikeFilter {
+  key: string;
+  label: string;
+  categories: string[];
+  children: boolean;
+}
+
 /** Where a fact was published. */
 export interface Source {
   outlet: string;

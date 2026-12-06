@@ -8,6 +8,10 @@ import { applyTheme, type Theme } from "./theme/theme.ts";
 const PATHS = [
   "/",
   "/record",
+  "/record?filter=children&year=2025",
+  "/record?filter=homes&year=2025",
+  "/record/S-2026-1128-01",
+  "/record/S-2026-1130-01",
   "/record/S-2026-0101-01",
   "/withheld",
   "/withheld/H-01",
@@ -36,6 +40,9 @@ describe("accessibility (axe)", () => {
       await screen.findByRole("heading", { level: 1 });
       // Home's sections load after its heading; axe checks the page once they are all there.
       if (path === "/") await homeLoaded();
+      // The Record's list, and a strike page's sources (or its not-found page).
+      if (path.startsWith("/record?") || path === "/record") await screen.findByRole("status");
+      if (path.startsWith("/record/")) await screen.findByText(/^(Sources|Go to the home page)$/);
       expect(await violations()).toEqual([]);
     });
   }
