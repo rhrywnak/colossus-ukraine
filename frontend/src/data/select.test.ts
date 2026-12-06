@@ -59,7 +59,7 @@ describe("the same-period figure", () => {
   it("starts on the day the longest current hold began", () => {
     const released = hold({ id: "H-01", heldSince: "2024-01-01", releasedOn: "2024-02-01" });
     const holds = [released, hold({ id: "H-02", heldSince: "2025-01-01" }), hold({ id: "H-03", heldSince: "2024-11-01" })];
-    expect(samePeriod(holds, strikes, "2026-12-06")).toEqual({ since: "2024-11-01", killed: 15, sample: true });
+    expect(samePeriod(holds, strikes, "2026-12-06")).toEqual({ since: "2024-11-01", killed: 15 });
   });
 
   it("is absent when nothing is held", () => {

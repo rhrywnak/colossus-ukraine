@@ -1,6 +1,10 @@
 import "@fontsource-variable/inter";
 import "@fontsource-variable/inter-tight";
 import "@fontsource-variable/jetbrains-mono";
+// Newsreader with its optical-size axis, as the v6 demo loads it: large figures take the
+// display cut, small text the text cut.
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
 import "./index.css";
 
 import { StrictMode } from "react";

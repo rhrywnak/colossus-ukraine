@@ -8,7 +8,6 @@ import { useLoad } from "../data/useLoad.ts";
 import { CARD_LINK } from "../ui/card.ts";
 import { HomeSection } from "../ui/HomeSection.tsx";
 import { Loaded } from "../ui/Loaded.tsx";
-import { SampleTag, TagSpace } from "../ui/SampleTag.tsx";
 
 const loadLatest = async (): Promise<Statement[]> => newest(await listStatements(), 3);
 
@@ -19,10 +18,7 @@ function StatementCard({ statement }: { statement: Statement }) {
       to={`/voices/${voice.slug}`}
       className={`${CARD_LINK} gap-3`}
     >
-      {statement.sample && <SampleTag corner />}
-      <span className="text-lg italic">
-        {statement.sample && <TagSpace />}“{statement.quote}”
-      </span>
+      <span className="font-serif text-lg leading-snug italic">“{statement.quote}”</span>
       {/* Who and when sit on the card's bottom lines, level across a row of cards. */}
       <span className="mt-auto flex flex-col gap-1 pt-1">
         <span className="text-sm">

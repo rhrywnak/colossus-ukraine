@@ -5,10 +5,9 @@ import { confirmed, newest } from "../data/select.ts";
 import { formatCount, formatDate } from "../data/time.ts";
 import type { Strike } from "../data/types.ts";
 import { useLoad } from "../data/useLoad.ts";
-import { CARD_LINK } from "../ui/card.ts";
+import { CARD_LINK, MONO_LABEL } from "../ui/card.ts";
 import { HomeSection } from "../ui/HomeSection.tsx";
 import { Loaded } from "../ui/Loaded.tsx";
-import { SampleTag, TagSpace } from "../ui/SampleTag.tsx";
 
 /** The three newest strikes with two sources (decision D1: a one-source strike is not on Home). */
 const loadLatest = async (): Promise<Strike[]> => newest((await listStrikes()).filter(confirmed), 3);
@@ -19,19 +18,20 @@ function StrikeCard({ strike }: { strike: Strike }) {
       to={`/record/${strike.id}`}
       className={`${CARD_LINK} gap-2`}
     >
-      {strike.sample && <SampleTag corner />}
-      <span className="font-mono text-xs text-muted">
-        {strike.sample && <TagSpace />}
-        {formatDate(strike.date)}
-      </span>
+      <span className="font-mono text-xs text-muted">{formatDate(strike.date)}</span>
       <span className="font-semibold">
         {strike.town}, {strike.region}
       </span>
-      <span className="text-sm text-muted">{strike.category.label}</span>
+      <span className={MONO_LABEL}>{strike.category.label}</span>
       {/* The toll sits on the card's bottom line, level across a row of cards. */}
       <span className="mt-auto pt-1 text-sm">
-        <span className="font-semibold text-loss">{formatCount(strike.killed)} killed</span> ·{" "}
-        <span className="font-semibold text-injured">{formatCount(strike.injured)} injured</span>
+        <span className="text-loss">
+          <span className="font-serif text-xl font-bold">{formatCount(strike.killed)}</span> killed
+        </span>{" "}
+        ·{" "}
+        <span className="text-injured">
+          <span className="font-serif text-xl font-bold">{formatCount(strike.injured)}</span> injured
+        </span>
       </span>
     </Link>
   );

@@ -44,7 +44,7 @@ const PAIRS: [string, string, number][] = [
   ["loss", "card", 4.5],
   ["loss", "subtle", 4.5],
   ["injured", "card", 4.5],
-  ["returned", "subtle", 4.5],
+  ["returned", "returned-bg", 4.5],
   ["returned", "card", 4.5],
   ["banner-text", "banner-bg", 4.5],
   ["accent", "card", 3],

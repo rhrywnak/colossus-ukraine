@@ -34,14 +34,11 @@ export function ongoing(holds: Hold[], today: string): Hold[] {
     .sort((a, b) => a.heldSince.localeCompare(b.heldSince) || byId(a.id, b.id));
 }
 
-/** The confirmed strikes dated on or after `since` (`YYYY-MM-DD`). */
-function countedSince(strikes: Strike[], since: string): Strike[] {
-  return strikes.filter((strike) => strike.date >= since && confirmed(strike));
-}
-
-/** The civilians killed in confirmed strikes dated on or after `since`. */
+/** The civilians killed in confirmed strikes dated on or after `since` (`YYYY-MM-DD`). */
 export function killedSince(strikes: Strike[], since: string): number {
-  return countedSince(strikes, since).reduce((total, strike) => total + strike.killed, 0);
+  return strikes
+    .filter((strike) => strike.date >= since && confirmed(strike))
+    .reduce((total, strike) => total + strike.killed, 0);
 }
 
 /**
@@ -53,13 +50,8 @@ export function samePeriod(
   holds: Hold[],
   strikes: Strike[],
   today: string,
-): { since: string; killed: number; sample: boolean } | null {
+): { since: string; killed: number } | null {
   const oldest = ongoing(holds, today)[0];
   if (oldest === undefined) return null;
-  const counted = countedSince(strikes, oldest.heldSince);
-  return {
-    since: oldest.heldSince,
-    killed: counted.reduce((total, strike) => total + strike.killed, 0),
-    sample: counted.some((strike) => strike.sample),
-  };
+  return { since: oldest.heldSince, killed: killedSince(strikes, oldest.heldSince) };
 }

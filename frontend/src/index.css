@@ -25,6 +25,9 @@
   --loss: #991b1b;
   --injured: #92400e;
   --returned: #065f46;
+  /* The "returned" pill's tint: emerald-700 at 15% over the card, written out opaque so the
+     contrast test can check it. */
+  --returned-bg: #d9ebe6;
   --banner-bg: #fef3c7;
   --banner-text: #78350f;
   /* The header bar: graphite in both themes, with white text and a gold accent on it. */
@@ -47,6 +50,7 @@
     --loss: #f87171;
     --injured: #fcd34d;
     --returned: #6ee7b7;
+    --returned-bg: #284341;
     --banner-bg: #3b2a06;
     --banner-text: #fde68a;
     --bar: #15181c;
@@ -68,6 +72,7 @@
   --loss: #f87171;
   --injured: #fcd34d;
   --returned: #6ee7b7;
+  --returned-bg: #284341;
   --banner-bg: #3b2a06;
   --banner-text: #fde68a;
   --bar: #15181c;
@@ -89,6 +94,7 @@
   --color-loss: var(--loss);
   --color-injured: var(--injured);
   --color-returned: var(--returned);
+  --color-returned-bg: var(--returned-bg);
   --color-banner-bg: var(--banner-bg);
   --color-banner-text: var(--banner-text);
   --color-bar: var(--bar);
@@ -104,6 +110,8 @@
   /* Self-hosted by @fontsource (imported in main.tsx): no reader's visit reaches a font CDN. */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  /* Figures and quotes, as in the v6 demo. */
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 

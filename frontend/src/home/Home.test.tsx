@@ -43,7 +43,8 @@ describe("Home: the Human Cost", () => {
     cards.forEach((card, i) => {
       const [label, shows, href] = COUNTERS[i] ?? ["", null, ""];
       expect(card.textContent).toContain(label);
-      expect(card.textContent).toContain("SAMPLE");
+      // No card carries its own SAMPLE tag: the banner under the header covers the page.
+      expect(card.textContent).not.toContain("SAMPLE");
       expect(card.getAttribute("href")).toBe(href);
       // The label says what is counted: no unit follows the figure.
       expect(card.textContent).not.toMatch(/\b(people|children|sites)\b/);
@@ -75,10 +76,10 @@ describe("Home: withheld now", () => {
     await homeLoaded();
     const rows = within(screen.getByRole("region", { name: WITHHELD })).getAllByRole("listitem");
     expect(rows.map((row) => row.textContent)).toEqual([
-      "SAMPLESample air-defence packageHeld by Example Executive Office since 1 November 2024Held for 765 days",
-      "SAMPLESample field-hospital equipmentHeld by Example Customs Authority since 10 June 2025Held for 544 days",
-      "SAMPLESample power-grid repair partsHeld by Example Trade Ministry since 20 February 2026Held for 289 days",
-      "SAMPLESample armoured ambulancesHeld by Example Defence Committee since 1 September 2026Held for 96 days",
+      "Sample air-defence packageHeld by Example Executive Office since 1 November 2024Held for 765 days",
+      "Sample field-hospital equipmentHeld by Example Customs Authority since 10 June 2025Held for 544 days",
+      "Sample power-grid repair partsHeld by Example Trade Ministry since 20 February 2026Held for 289 days",
+      "Sample armoured ambulancesHeld by Example Defence Committee since 1 September 2026Held for 96 days",
     ]);
   });
 
@@ -94,7 +95,7 @@ describe("Home: withheld now", () => {
     const label = region.getByText("Civilians killed in the same period (from The Record)");
     const box = label.parentElement;
     expect(box?.textContent).toBe(
-      "SAMPLE85Civilians killed in the same period (from The Record)Since 1 November 2024, when the longest current hold began.",
+      "85Civilians killed in the same period (from The Record)Since 1 November 2024, when the longest current hold began.",
     );
     expect(region.getByRole("link", { name: "All withheld support" }).getAttribute("href")).toBe("/withheld");
   });
@@ -112,7 +113,7 @@ describe("Home: latest in the Record and latest statements", () => {
       "/record",
     ]);
     expect(cards[0]?.textContent).toBe(
-      "SAMPLE28 November 2026Sample Town D, Sample Region NorthPower20 killed · 50 injured",
+      "28 November 2026Sample Town D, Sample Region NorthPower20 killed · 50 injured",
     );
   });
 
@@ -127,11 +128,22 @@ describe("Home: latest in the Record and latest statements", () => {
       "/voices",
     ]);
     expect(cards.map((card) => card.textContent)).toEqual([
-      "SAMPLE“The reports of strikes on homes cannot be trusted.”Minister Example Two, Official29 November 2026",
-      "SAMPLE“Every new aid package only delays the inevitable.”Senator Example One, Legislator25 November 2026",
-      "SAMPLE“The invasion was a defensive operation.”Example Writer Six, Commentator18 November 2026",
+      "“The reports of strikes on homes cannot be trusted.”Minister Example Two, Official29 November 2026",
+      "“Every new aid package only delays the inevitable.”Senator Example One, Legislator25 November 2026",
+      "“The invasion was a defensive operation.”Example Writer Six, Commentator18 November 2026",
       "All public voices →",
     ]);
+  });
+});
+
+describe("sample data on Home", () => {
+  it("is announced once, by the banner under the header, not by a tag on each card", async () => {
+    renderAt("/");
+    await homeLoaded();
+    const banner = screen.getByRole("region", { name: "Sample data" });
+    expect(banner.textContent).toContain("Nothing here is real.");
+    const main = screen.getByRole("main");
+    expect(within(main).queryAllByText("SAMPLE")).toEqual([]);
   });
 });
 

@@ -2,8 +2,7 @@ import { Link } from "react-router";
 
 import { formatCount, formatDate } from "../data/time.ts";
 import type { Counter } from "../data/types.ts";
-import { CARD_SURFACE } from "../ui/card.ts";
-import { SampleTag, TagSpace } from "../ui/SampleTag.tsx";
+import { CARD_SURFACE, MONO_LABEL } from "../ui/card.ts";
 
 /** Shown in place of a figure when no official one has been published. */
 export const NO_FIGURE =
@@ -17,36 +16,36 @@ export const NO_FIGURE =
  */
 const CARD = `${CARD_SURFACE} row-span-3 grid grid-rows-subgrid gap-y-0`;
 
+
 /**
- * One Human Cost counter, the whole card a link to the page that holds its detail. A counter
- * without a figure shows the note in the figure's place and "No source yet" as its footnote;
- * check.ts makes sure a figure always has its source and date.
+ * One Human Cost counter in the v6 demo's style: mono label, serif figure in loss red, a tinted
+ * mono pill for the second figure, a mono footnote. The whole card links to the page that holds
+ * its detail. A counter without a figure shows the note instead; check.ts makes sure a figure
+ * always has its source and date.
  */
 export function CounterCard({ counter }: { counter: Counter }) {
   const { figure, second, source, asOf } = counter;
-  const sourced = figure !== undefined && source !== undefined && asOf !== undefined;
+  // check.ts lets a counter have both or neither.
+  const sourced = source !== undefined && asOf !== undefined;
   return (
     <Link to={counter.link} className={CARD}>
-      {counter.sample && <SampleTag corner />}
-      <span className="text-xs font-semibold tracking-[0.04em] text-muted uppercase">
-        {counter.sample && <TagSpace />}
-        {counter.label}
-      </span>
-      {sourced ? (
-        <span className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="font-display text-4xl font-bold text-loss">{formatCount(figure)}</span>
+      <span className={MONO_LABEL}>{counter.label}</span>
+      {figure === undefined ? (
+        <span className="mt-2.5 text-sm text-muted">{NO_FIGURE}</span>
+      ) : (
+        <span className="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <span className="font-serif text-3xl font-bold text-loss">{formatCount(figure)}</span>
           {second && (
-            <span className="rounded-full bg-subtle px-2 py-0.5 text-xs font-semibold text-returned">
+            <span className="rounded bg-returned-bg px-2 py-0.5 font-mono text-sm font-bold text-returned">
               {formatCount(second.value)} {second.unit}
             </span>
           )}
         </span>
-      ) : (
-        <span className="mt-3 text-sm text-muted">{NO_FIGURE}</span>
       )}
-      <span className="mt-4 flex flex-col self-end text-xs text-muted">
-        {sourced && <span>{source.name}</span>}
-        <span>
+      {/* "{source} · {date} →", wrapping between words but never inside the date or before the arrow. */}
+      <span className="mt-3 self-end font-mono text-[11px] text-muted">
+        {sourced && <>{source.name} · </>}
+        <span className="whitespace-nowrap">
           {sourced ? formatDate(asOf) : "No source yet"} <span aria-hidden="true">→</span>
         </span>
       </span>
