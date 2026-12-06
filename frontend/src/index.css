@@ -1,17 +1,121 @@
 @import "tailwindcss";
 
+/* `dark:` follows the class on <html> (set by theme.ts), not only the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
- * The Living Ledger's colours, carried over from the v6 mockup: archival paper, ink, and the
- * flag's blue and gold. Pages use these names (bg-paper, text-ink, …), never raw hex values.
- * When the page frame moves to @colossus/web, these map onto its tokens.
+ * The Living Ledger's colours, from the v6 mockup: "Editorial" light and "Forensic" dark.
+ * Each colour is a named token that changes with the theme, so components write `bg-page` or
+ * `text-muted` and never a raw hex value or a `dark:` pair. contrast.test.ts reads these three
+ * blocks and checks every text colour against its background in both themes.
+ *
+ * The first block is light. The dark values appear twice: once for a reader whose system is
+ * dark and who has not chosen (no class yet, so even the first paint is right), and once for
+ * the `dark` class the theme switch sets. The test checks that the two dark blocks match.
  */
+:root {
+  --page: #f8f7f4;
+  --card: #ffffff;
+  --subtle: #f1efea;
+  --text: #14181f;
+  --muted: #525866;
+  --hairline: #e2dfd7;
+  --accent: #0057b7;
+  --loss: #991b1b;
+  --banner-bg: #fef3c7;
+  --banner-text: #78350f;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --page: #0b0e14;
+    --card: #121722;
+    --subtle: #171e2c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --hairline: rgb(255 255 255 / 0.1);
+    --accent: #ffd700;
+    --loss: #f87171;
+    --banner-bg: #3b2a06;
+    --banner-text: #fde68a;
+    color-scheme: dark;
+  }
+}
+
+:root.dark {
+  --page: #0b0e14;
+  --card: #121722;
+  --subtle: #171e2c;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --hairline: rgb(255 255 255 / 0.1);
+  --accent: #ffd700;
+  --loss: #f87171;
+  --banner-bg: #3b2a06;
+  --banner-text: #fde68a;
+  color-scheme: dark;
+}
+
+/* Tailwind utilities over the tokens: bg-page, text-muted, border-hairline, … */
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-subtle: var(--subtle);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-loss: var(--loss);
+  --color-banner-bg: var(--banner-bg);
+  --color-banner-text: var(--banner-text);
+}
+
+/* The flag's colours do not change with the theme: the top stripe and the mark. */
 @theme {
-  --color-paper: #f8f7f4;
-  --color-paper-dark: #0b0e14;
-  --color-ink: #14181f;
-  --color-ink-muted: #525866;
-  --color-hairline: #e2dfd7;
   --color-flag-blue: #0057b7;
   --color-flag-gold: #ffd700;
-  --font-serif: "Newsreader", Georgia, serif;
+  /* Self-hosted by @fontsource (imported in main.tsx): no reader's visit reaches a font CDN. */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+/*
+ * Base styles sit in Tailwind's base layer, under its utilities, so a utility on an element
+ * (`rounded-md`, `outline-none`) still wins over these defaults.
+ */
+@layer base {
+  html {
+    background-color: var(--page);
+    color: var(--text);
+    font-family: var(--font-sans);
+    /* Keeps a focused or anchored element clear of the sticky header (WCAG 2.2, 2.4.11). */
+    scroll-padding-top: 7.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-top: 5rem;
+    }
+  }
+
+  /* One focus ring for every link and button, in the theme's accent. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* The current page in the nav: a short 2 px underline in the accent, not a filled button. */
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.125rem;
+  height: 2px;
+  background-color: var(--accent);
 }

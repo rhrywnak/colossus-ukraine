@@ -17,3 +17,12 @@ tried it and agreed. Order follows the goal page (`~/Documents/colossus-ukraine/
 | F8 | First DEV deploy | After the court date: the site runs on colossus-dev-app1 by the Semaphore template | planned |
 
 The first set of real strikes and people for F2 and F5: the primary user chooses (open).
+
+## Reference UI
+
+The clickable sample-data version of the site (`~/Documents/colossus-ukraine/CC_INSTRUCTIONS/
+UKRAINE_UI_REFERENCE_v1.md`, section 7). Each group keeps its page when the real feature lands.
+
+| # | Page group | Done when | State |
+|---|---|---|---|
+| R1 | Frame, theme and routes | Every nav link opens its own URL; reload keeps the page; the theme follows the system, switches and is remembered; dark mode right on every element; keyboard reaches every link and the switch with a visible focus ring; an unknown URL shows the not-found page | built |

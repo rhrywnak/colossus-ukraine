@@ -1,0 +1,39 @@
+import { Outlet, useMatches } from "react-router";
+
+import { Footer } from "./Footer.tsx";
+import { Header } from "./Header.tsx";
+import { SampleBanner } from "./SampleBanner.tsx";
+
+/** What a route may say about itself in its `handle`: whether it shows sample data. */
+export interface PageHandle {
+  sample: boolean;
+}
+
+function showsSample(handle: unknown): boolean {
+  return typeof handle === "object" && handle !== null && "sample" in handle && handle.sample === true;
+}
+
+/**
+ * The frame around every page: skip link, header, the sample banner where the page shows
+ * sample data, the page itself (`<Outlet>`), and the footer.
+ */
+export function Layout() {
+  const sample = useMatches().some((match) => showsSample(match.handle));
+
+  return (
+    <div className="flex min-h-screen flex-col bg-page text-text">
+      <a
+        href="#content"
+        className="sr-only z-40 rounded-md bg-card px-4 py-2 text-text focus:not-sr-only focus:absolute focus:top-3 focus:left-4"
+      >
+        Skip to the content
+      </a>
+      <Header />
+      {sample && <SampleBanner />}
+      <main id="content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 outline-none sm:px-6">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
+}

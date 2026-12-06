@@ -25,14 +25,20 @@ start() {
   fi
   echo "Building the backend…"
   (cd "${ROOT}/backend" && cargo build --locked)
-  (cd "${ROOT}/backend" && UKRAINE_BIND_ADDR="127.0.0.1:${BACKEND_PORT}" \
-    nohup ./target/debug/colossus-ukraine-backend >"${RUN_DIR}/backend.log" 2>&1 &
+  # Each server is started as a plain command after `cd`, so `$!` is the server's own pid.
+  # (`cd x && nohup y &` backgrounds the whole `&&` list in a forked shell; `$!` is then that
+  # shell, and `stop` killed it while the server lived on.)
+  (cd "${ROOT}/backend"
+    UKRAINE_BIND_ADDR="127.0.0.1:${BACKEND_PORT}" \
+      nohup ./target/debug/colossus-ukraine-backend >"${RUN_DIR}/backend.log" 2>&1 &
     echo $! >"${RUN_DIR}/backend.pid")
   if [ ! -d "${ROOT}/frontend/node_modules" ]; then
     (cd "${ROOT}/frontend" && npm ci --no-audit --no-fund)
   fi
-  (cd "${ROOT}/frontend" && nohup npx vite --port "${FRONTEND_PORT}" --strictPort \
-    >"${RUN_DIR}/frontend.log" 2>&1 &
+  # Vite's own binary, not `npx vite`: npx starts Vite as a child that would outlive it.
+  (cd "${ROOT}/frontend"
+    nohup ./node_modules/.bin/vite --port "${FRONTEND_PORT}" --strictPort \
+      >"${RUN_DIR}/frontend.log" 2>&1 &
     echo $! >"${RUN_DIR}/frontend.pid")
   for _ in $(seq 1 30); do
     if curl -fsS "http://127.0.0.1:${BACKEND_PORT}/health" >/dev/null 2>&1; then
