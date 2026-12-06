@@ -19,3 +19,4 @@ paths:
   WCAG 2.2 AA; axe 0 in e2e.
 - Tests use Testing Library and check what the user sees and does. Never `data-testid`, class
   names or internal state.
+  - The one exception: theme tests may check the `dark`/`light` class on `<html>`, because that class is the theme's output and jsdom cannot compute colours.
