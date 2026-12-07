@@ -79,7 +79,7 @@ function HoldView({ hold, strikes, today }: { hold: Hold; strikes: Strike[]; tod
       </section>
       <p className="mt-10 text-muted">
         See an error?{" "}
-        <Link to="/about" className={LINK}>
+        <Link to="/about#report" className={LINK}>
           Report it
         </Link>
       </p>

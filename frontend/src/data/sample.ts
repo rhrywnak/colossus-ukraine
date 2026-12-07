@@ -1,5 +1,6 @@
 import categories from "../fixtures/categories.json";
 import claims from "../fixtures/claims.json";
+import corrections from "../fixtures/corrections.json";
 import counters from "../fixtures/counters.json";
 import holds from "../fixtures/holds.json";
 import meta from "../fixtures/meta.json";
@@ -15,6 +16,7 @@ import voices from "../fixtures/voices.json";
 export interface RawSet {
   categories: unknown;
   claims: unknown;
+  corrections: unknown;
   counters: unknown;
   holds: unknown;
   meta: unknown;
@@ -27,4 +29,4 @@ export interface RawSet {
 export type Loader = () => Promise<RawSet>;
 
 export const loadSample: Loader = () =>
-  Promise.resolve({ categories, claims, counters, holds, meta, statements, strikes, voices });
+  Promise.resolve({ categories, claims, corrections, counters, holds, meta, statements, strikes, voices });

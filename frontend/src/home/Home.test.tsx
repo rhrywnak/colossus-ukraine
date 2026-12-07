@@ -21,15 +21,15 @@ const COUNTERS: [string, string[] | null, string][] = [
   [
     "Children forcibly deported",
     ["10,000", "1,000 returned", "Example Children's Registry", "15 November 2026"],
-    "/about",
+    "/about#figure-children-deported",
   ],
-  ["Elderly civilians killed and injured", null, "/about"],
-  ["Families who lost several members", null, "/about"],
-  ["Civilians living under occupation", ["1,000,000", "Example Statistics Office", "1 October 2026"], "/about"],
+  ["Elderly civilians killed and injured", null, "/about#figure-elderly"],
+  ["Families who lost several members", null, "/about#figure-families"],
+  ["Civilians living under occupation", ["1,000,000", "Example Statistics Office", "1 October 2026"], "/about#figure-occupation"],
   [
     "Prisoners of war and civilian detainees",
     ["10,000", "2,000 returned", "Example Ombudsman Office", "20 November 2026"],
-    "/about",
+    "/about#figure-captives",
   ],
   ["Civilian infrastructure hit", ["5,000", "Example Reconstruction Agency", "1 November 2026"], "/record"],
 ];
@@ -146,7 +146,7 @@ describe("sample data on Home", () => {
     renderAt("/");
     await homeLoaded();
     const banner = screen.getByRole("region", { name: "Sample data" });
-    expect(banner.textContent).toContain("Nothing here is real.");
+    expect(banner.textContent).toContain("Nothing in them is real.");
     const main = screen.getByRole("main");
     expect(within(main).queryAllByText("SAMPLE")).toEqual([]);
   });

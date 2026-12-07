@@ -1,4 +1,4 @@
-import type { Category, Claim, Counter, Figure, Hold, Source, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
+import type { Category, Claim, Correction, Counter, Figure, Hold, Source, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
 
 /**
  * The checks every record passes before a page sees it, as `fetchHealth` checks the backend's
@@ -256,15 +256,20 @@ function checkFigure(raw: unknown, name: string): Figure {
   return { value: f.count("value"), unit: f.text("unit") };
 }
 
+/** A link to a page of this site. It starts with one slash: "//host" would be read as another site. */
+function sitePage(f: Fields, field: string): string {
+  return f.pattern(field, /^\/(?!\/)\S*$/, "a page of this site");
+}
+
 /**
  * A counter shows a figure only with its source and date. One with no official figure has none
  * of the three, and no second figure either; anything in between is refused.
  */
 export function checkCounter(raw: unknown): Counter {
-  const key = new Fields(raw, "a counter").text("key");
+  // The key is also its line's anchor on About (`#figure-{key}`), so it must be a plain slug.
+  const key = new Fields(raw, "a counter").pattern("key", /^[a-z0-9]+(-[a-z0-9]+)*$/, "a slug");
   const f = new Fields(raw, `counter ${key}`);
-  const base = { key, label: f.text("label"), // Starts with one slash: "//host" would be read as another site.
-    link: f.pattern("link", /^\/(?!\/)\S*$/, "a page of this site"), sample: f.flag("sample") };
+  const base = { key, label: f.text("label"), link: sitePage(f, "link"), sample: f.flag("sample") };
   if (!f.has("figure")) {
     for (const field of ["second", "source", "asOf"]) {
       if (f.has(field)) f.fail(field, "is given without a figure");
@@ -333,4 +338,26 @@ export function checkStrikeFilters(raw: unknown): StrikeFilter[] {
 export function checkMeta(raw: unknown): { date: string; sample: boolean } {
   const f = new Fields(raw, "the data set");
   return { date: f.date("dataAsOf"), sample: f.flag("sample") };
+}
+
+/** One correction: its date, what changed, and a page of this site. */
+export function checkCorrection(raw: unknown, index: number): Correction {
+  const f = new Fields(raw, `correction ${String(index + 1)}`);
+  return { date: f.date("date"), change: f.text("change"), link: sitePage(f, "link"), sample: f.flag("sample") };
+}
+
+/**
+ * Where errors are reported: an e-mail address, or `undefined` while none is set (empty or
+ * absent). It lives in the data set's settings, so filling it in changes one value, not a page.
+ */
+export function checkReportAddress(raw: unknown): string | undefined {
+  const f = new Fields(raw, "the data set");
+  // Spaces alone count as no address. The address goes into a `mailto:` link, so it may hold
+  // only plain address characters: "?", "&" or "=" would add headers to the reader's e-mail.
+  const address = f.optionalText("reportAddress")?.trim();
+  if (address === undefined || address === "") return undefined;
+  if (!/^[^\s@?&=/]+@[^\s@?&=/]+\.[^\s@?&=/]+$/.test(address)) {
+    f.fail("reportAddress", "is not an e-mail address");
+  }
+  return address;
 }

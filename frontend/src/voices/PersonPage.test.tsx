@@ -6,7 +6,7 @@ import { newest } from "../data/select.ts";
 import { formatDate } from "../data/time.ts";
 import { pageHeading, renderAt } from "../test/renderAt.tsx";
 
-const BANNER = /Every name, place and number on this page is invented for design/;
+const BANNER = /Every record on this site \(names, places, sources and numbers\) is invented for design\. Nothing in them is real\./;
 
 /** The statement cards on screen. */
 async function statementCards(): Promise<HTMLElement[]> {
@@ -23,7 +23,7 @@ describe("a person page", () => {
     const facts = [...document.querySelectorAll("dt")].map((dt) => `${dt.textContent}: ${dt.nextSibling?.textContent ?? ""}`);
     expect(facts).toEqual(["Role: Commentator", "Country: Example Country A", "Organisation: Example Broadcast Network"]);
     expect(screen.getByText("A sample commentator invented for design.")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Report it" }).getAttribute("href")).toBe("/about");
+    expect(screen.getByRole("link", { name: "Report it" }).getAttribute("href")).toBe("/about#report");
     await waitFor(() => {
       expect(document.title).toBe("Example Host Three — The Living Ledger");
     });

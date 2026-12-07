@@ -63,7 +63,7 @@ function StrikeView({ strike }: { strike: Strike }) {
       <StrikeSources strike={strike} />
       <p className="mt-10 text-muted">
         See an error?{" "}
-        <Link to="/about" className="font-medium text-accent underline underline-offset-4">
+        <Link to="/about#report" className="font-medium text-accent underline underline-offset-4">
           Report it
         </Link>
       </p>

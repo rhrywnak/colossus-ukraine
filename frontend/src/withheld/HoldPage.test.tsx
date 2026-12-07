@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { pageHeading, renderAt } from "../test/renderAt.tsx";
 import { TIMELINE_LABEL } from "./HoldTimeline.tsx";
 
-const BANNER = /Every name, place and number on this page is invented for design/;
+const BANNER = /Every record on this site \(names, places, sources and numbers\) is invented for design\. Nothing in them is real\./;
 
 /** Waits until a hold's page (or the not-found page) has its data on screen. */
 async function holdLoaded(heading: string): Promise<void> {
@@ -100,7 +100,7 @@ describe("a hold page's links", () => {
   it("goes back to Withheld", async () => {
     const { router, user } = renderAt("/withheld/H-02");
     await holdLoaded("Sample air-defence package");
-    expect(screen.getByRole("link", { name: "Report it" }).getAttribute("href")).toBe("/about");
+    expect(screen.getByRole("link", { name: "Report it" }).getAttribute("href")).toBe("/about#report");
     await user.click(screen.getByRole("link", { name: "Back to Withheld" }));
     expect(router.state.location.pathname).toBe("/withheld");
   });

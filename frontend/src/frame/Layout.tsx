@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Outlet, useLocation, useMatches } from "react-router";
 
+import { loadSample, type Loader } from "../data/sample.ts";
 import { Footer } from "./Footer.tsx";
 import { Header } from "./Header.tsx";
 import { NotFoundContext } from "./notFound.ts";
 import { SampleBanner } from "./SampleBanner.tsx";
+import { useSampleData } from "./useSampleData.ts";
 
 /** What a route may say about itself in its `handle`: whether it shows sample data. */
 export interface PageHandle {
@@ -17,14 +19,17 @@ function showsSample(handle: unknown): boolean {
 
 /**
  * The frame around every page: skip link, header, the sample banner where the page shows
- * sample data, the page itself (`<Outlet>`), and the footer.
+ * sample data, the page itself (`<Outlet>`), and the footer. The banner needs both: a page that
+ * shows records (its route's handle) and a data set that is still sample data (its own flag,
+ * useSampleData). `load` is where the data set comes from; tests pass their own.
  */
-export function Layout() {
+export function Layout({ load = loadSample }: { load?: Loader }) {
   const { pathname } = useLocation();
   // The address a page reported as not found (notFound.ts): no banner there.
   const [notFoundAt, setNotFoundAt] = useState<string | null>(null);
   const routeShowsSample = useMatches().some((match) => showsSample(match.handle));
-  const sample = routeShowsSample && notFoundAt !== pathname;
+  const sampleData = useSampleData(load);
+  const sample = routeShowsSample && sampleData && notFoundAt !== pathname;
 
   return (
     <NotFoundContext.Provider value={setNotFoundAt}>

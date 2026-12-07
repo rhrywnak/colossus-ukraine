@@ -39,7 +39,8 @@ function RepeatedBy({ id, entry }: { id: string; entry: StoryEntry }) {
 export function ClaimEntry({ entry }: { entry: StoryEntry }) {
   const { claim } = entry;
   const date = formatDate(claim.date);
-  const of = `the claim of ${date}`;
+  // The id makes each link's name unique, even for two claims made on one day (R6 review).
+  const of = `claim ${claim.id} of ${date}`;
   return (
     <li id={claim.id} tabIndex={-1} className="relative pb-10 pl-6 outline-none last:pb-0">
       {/* The dot sits on the rail (the list's left border), centred on its 1 px line. */}

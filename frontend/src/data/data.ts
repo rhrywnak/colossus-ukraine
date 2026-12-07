@@ -1,17 +1,19 @@
 import {
   checkCategories,
   checkClaims,
+  checkCorrection,
   checkCounter,
   checkHold,
   checkList,
   checkMeta,
+  checkReportAddress,
   checkStatement,
   checkStrike,
   checkStrikeFilters,
   checkVoice,
 } from "./check.ts";
 import { loadSample, type Loader } from "./sample.ts";
-import type { Category, Claim, Counter, DataDate, Hold, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
+import type { Category, Claim, Correction, Counter, DataDate, Hold, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
 
 /**
  * The site's data, by the names the real API calls will have (`listStrikes()`,
@@ -65,11 +67,16 @@ export async function listVoiceFilters(
   return { roles: role, categories: statement };
 }
 
-/** Every statement, each joined to the voice who made it and the claim it echoes, if any. */
+/**
+ * Every statement, each joined to the voice who made it and the claim it echoes, if any. The
+ * raw set is loaded once and handed to the voices and claims as it is, so one answer is read
+ * once, and all three lists come from the same answer.
+ */
 export async function listStatements(load: Loader = loadSample): Promise<Statement[]> {
   const raw = await load();
+  const same: Loader = () => Promise.resolve(raw);
   const { statement } = checkCategories(raw.categories);
-  const [voices, claims] = await Promise.all([listVoices(load), listClaims(load)]);
+  const [voices, claims] = await Promise.all([listVoices(same), listClaims(same)]);
   return checkList(raw.statements, "statements", (item) => checkStatement(item, statement, voices, claims));
 }
 
@@ -78,11 +85,29 @@ export async function listClaims(load: Loader = loadSample): Promise<Claim[]> {
   return checkClaims((await load()).claims);
 }
 
+/** The Human Cost counters. Keys must be unique: each names its line's anchor on About. */
 export async function listCounters(load: Loader = loadSample): Promise<Counter[]> {
-  return checkList((await load()).counters, "counters", checkCounter);
+  const counters = checkList((await load()).counters, "counters", checkCounter);
+  const seen = new Set<string>();
+  for (const counter of counters) {
+    if (seen.has(counter.key)) throw new Error(`counter ${counter.key}: key is used twice`);
+    seen.add(counter.key);
+  }
+  return counters;
 }
 
 /** The date the whole data set is as of. */
 export async function dataAsOf(load: Loader = loadSample): Promise<DataDate> {
   return checkMeta((await load()).meta);
+}
+
+/** The public corrections, newest first. */
+export async function listCorrections(load: Loader = loadSample): Promise<Correction[]> {
+  const corrections = checkList((await load()).corrections, "corrections", checkCorrection);
+  return corrections.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** Where errors are reported, or `undefined` while no address is set. */
+export async function reportAddress(load: Loader = loadSample): Promise<string | undefined> {
+  return checkReportAddress((await load()).meta);
 }

@@ -1,11 +1,11 @@
 import { listClaims, listStatements } from "../data/data.ts";
 import { storyEntries, type StoryEntry } from "../data/story.ts";
 import { useLoad } from "../data/useLoad.ts";
+import { useScrollToAnchor } from "../frame/useScrollToAnchor.ts";
 import { PageHeading } from "../pages/PageHeading.tsx";
 import { Loaded } from "../ui/Loaded.tsx";
 import { Note } from "../ui/Note.tsx";
 import { ClaimEntry } from "./ClaimEntry.tsx";
-import { useScrollToClaim } from "./useScrollToClaim.ts";
 
 /** The note's two sentences, word for word (R6 instructions). */
 export const STORY_NOTE =
@@ -22,7 +22,7 @@ const loadStory = async (): Promise<StoryEntry[]> => {
  */
 export function Story({ load = loadStory }: { load?: () => Promise<StoryEntry[]> }) {
   const state = useLoad(load);
-  useScrollToClaim(state.kind === "ready" ? state.value.map((entry) => entry.claim.id) : null);
+  useScrollToAnchor(state.kind === "ready" ? state.value.map((entry) => entry.claim.id) : null);
 
   return (
     <div className="max-w-3xl">

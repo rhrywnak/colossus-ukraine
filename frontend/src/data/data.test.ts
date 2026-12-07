@@ -5,12 +5,14 @@ import {
   getStrike,
   getVoice,
   listClaims,
+  listCorrections,
   listCounters,
   listHolds,
   listStatements,
   listStrikes,
   listVoiceFilters,
   listVoices,
+  reportAddress,
 } from "./data.ts";
 import { loadSample, type RawSet } from "./sample.ts";
 import { confirmed } from "./select.ts";
@@ -173,5 +175,41 @@ describe("a bad record is an error, not a broken page", () => {
     await expect(dataAsOf(withChange({ meta: { dataAsOf: "soon", sample: true } }))).rejects.toThrow(
       "dataAsOf is not a date",
     );
+  });
+});
+
+describe("corrections and the report address", () => {
+  it("has no corrections and no address in the sample", async () => {
+    expect(await listCorrections()).toEqual([]);
+    expect(await reportAddress()).toBeUndefined();
+  });
+
+  it("lists corrections newest first", async () => {
+    const at = (date: string) => ({ date, change: `Changed on ${date}.`, link: "/record", sample: true });
+    const corrections = [at("2026-10-01"), at("2026-12-01"), at("2026-11-01")];
+    const dates = (await listCorrections(withChange({ corrections }))).map((c) => c.date);
+    expect(dates).toEqual(["2026-12-01", "2026-11-01", "2026-10-01"]);
+  });
+});
+
+describe("listStatements", () => {
+  it("reads the data set once, not once for itself and again for the voices and claims", async () => {
+    let calls = 0;
+    const counted = () => {
+      calls += 1;
+      return loadSample();
+    };
+    expect(await listStatements(counted)).toHaveLength(21);
+    expect(calls).toBe(1);
+  });
+});
+
+describe("listCounters", () => {
+  it("refuses two counters with one key, since each key is an anchor on About", async () => {
+    const counters = [
+      { key: "a", label: "A", link: "/record", sample: true },
+      { key: "a", label: "B", link: "/record", sample: true },
+    ];
+    await expect(listCounters(withChange({ counters }))).rejects.toThrow("counter a: key is used twice");
   });
 });

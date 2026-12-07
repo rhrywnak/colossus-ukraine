@@ -49,7 +49,7 @@ describe("Public Voices", () => {
     expect(
       screen.getByText("Public figures who call for Ukraine's surrender or repeat Kremlin claims, in their own words."),
     ).toBeTruthy();
-    expect(within(screen.getByRole("main")).getByRole("link", { name: "How we check facts" }).getAttribute("href")).toBe("/about");
+    expect(within(screen.getByRole("main")).getByRole("link", { name: "How we check facts" }).getAttribute("href")).toBe("/about#checks");
     expect(cardSlugs()).toEqual(ALL);
     expect(document.title).toBe("Public Voices — The Living Ledger");
   });

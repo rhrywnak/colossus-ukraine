@@ -5,3 +5,4 @@ the files it explains. The code's own `## Rust Learning:` comments say the same 
 
 - [F0 — the walking skeleton](F0-walking-skeleton.md)
 - [R1 — the frame, the theme and the routes](R1-frame.md)
+- [R7 — About: anchors that land, and one flag for sample data](R7-about.md)

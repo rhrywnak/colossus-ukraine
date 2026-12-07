@@ -26,7 +26,7 @@
   {
     "key": "children-deported",
     "label": "Children forcibly deported",
-    "link": "/about",
+    "link": "/about#figure-children-deported",
     "figure": 10000,
     "second": {
       "value": 1000,
@@ -42,19 +42,19 @@
   {
     "key": "elderly",
     "label": "Elderly civilians killed and injured",
-    "link": "/about",
+    "link": "/about#figure-elderly",
     "sample": true
   },
   {
     "key": "families",
     "label": "Families who lost several members",
-    "link": "/about",
+    "link": "/about#figure-families",
     "sample": true
   },
   {
     "key": "occupation",
     "label": "Civilians living under occupation",
-    "link": "/about",
+    "link": "/about#figure-occupation",
     "figure": 1000000,
     "source": {
       "name": "Example Statistics Office",
@@ -66,7 +66,7 @@
   {
     "key": "captives",
     "label": "Prisoners of war and civilian detainees",
-    "link": "/about",
+    "link": "/about#figure-captives",
     "figure": 10000,
     "second": {
       "value": 2000,

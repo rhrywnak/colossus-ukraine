@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 import {
   checkClaim,
   checkClaims,
+  checkCorrection,
   checkCounter,
   checkHold,
+  checkReportAddress,
   checkStatement,
   checkStrike,
   checkStrikeFilter,
@@ -84,11 +86,54 @@ describe("checkCounter", () => {
     expect(() => checkCounter({ ...base, ...change })).toThrow(`counter k: ${message}`);
   });
 
+  it.each(["older people", "a#b", "Civilians", ""])("refuses a key that cannot be an anchor: %o", (key) => {
+    expect(() => checkCounter({ ...base, key })).toThrow("key is not a slug");
+  });
+
   it("refuses a link that leaves the site", () => {
     for (const link of ["https://example.org", "//example.org/x"]) {
       expect(() => checkCounter({ ...base, link })).toThrow("link is not a page of this site");
     }
   });
+});
+
+describe("checkCorrection", () => {
+  const good = { date: "2026-11-30", change: "A sample change.", link: "/record/S-2026-1128-01", sample: true };
+
+  it("reads a correction", () => {
+    expect(checkCorrection(good, 0)).toEqual(good);
+  });
+
+  it.each([
+    [{ date: "30 November" }, "date is not a date"],
+    [{ change: undefined }, "change is not text"],
+    [{ link: "https://example.org/x" }, "link is not a page of this site"],
+    [{ link: "//example.org/x" }, "link is not a page of this site"],
+    [{ sample: "yes" }, "sample is not true or false"],
+  ])("refuses a bad correction: %o", (change, message) => {
+    expect(() => checkCorrection({ ...good, ...change }, 1)).toThrow(`correction 2: ${message}`);
+  });
+});
+
+describe("checkReportAddress", () => {
+  it.each([{}, { reportAddress: "" }])("is undefined while no address is set: %o", (meta) => {
+    expect(checkReportAddress({ dataAsOf: "2026-12-01", sample: true, ...meta })).toBeUndefined();
+  });
+
+  it("reads an e-mail address", () => {
+    expect(checkReportAddress({ reportAddress: "errors@example.org" })).toBe("errors@example.org");
+  });
+
+  it("treats an address of spaces alone as none", () => {
+    expect(checkReportAddress({ reportAddress: "   " })).toBeUndefined();
+  });
+
+  it.each(["errors", "errors@example", "https://example.org/report", "a b@example.org", "a@b.org?cc=c@d.org"])(
+    "refuses %s, which is not an e-mail address",
+    (reportAddress) => {
+      expect(() => checkReportAddress({ reportAddress })).toThrow("reportAddress is not an e-mail address");
+    },
+  );
 });
 
 describe("isIsoDate", () => {

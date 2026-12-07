@@ -3,6 +3,8 @@
 Two lines per session, newest first: what was done, what is next.
 
 ## 2026-12-07
+- Done: R7 About (branch r7-about): publisher, purpose, how facts are checked, corrections (empty list in corrections.json), report an error (address from meta.json, "coming soon" while empty), where the figures come from, privacy and site status, each with its own anchor; every "How we check facts", "Report an error" and About-linked counter now lands on its section; banner reworded and tied, with About's sample sentence, to the data set's sample flag; /story source pairs; the two R6 review leftovers fixed.
+- Next: the architect checks /about, its anchors and /story's sources in both themes, then the primary user merges r7-about; Roman confirms the goal page text on About.
 - Done: R6 The Changing Story (branch r6-story): ten sample claims on a timeline, oldest first, each with its sources, "What the record shows" and "Repeated by"; per-claim anchors; "Echoes the claim" on person pages; claim checks in check.ts; the person page's note widened and its category tag made a plain label.
 - Next: the architect checks /story, /story#c-07 and two person pages in both themes, then the primary user merges r6-story; then R7 (About).
 

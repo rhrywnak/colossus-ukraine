@@ -65,6 +65,7 @@ describe("a strike page's links", () => {
     expect(screen.getByText(/See an error\?/)).toBeTruthy();
     await user.click(screen.getByRole("link", { name: "Report it" }));
     expect(router.state.location.pathname).toBe("/about");
+    expect(router.state.location.hash).toBe("#report");
   });
 
   it("goes back to the whole Record when opened from its own URL", async () => {

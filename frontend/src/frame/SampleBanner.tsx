@@ -7,8 +7,8 @@ export function SampleBanner() {
   return (
     <section aria-label="Sample data" className="bg-banner-bg text-banner-text">
       <p className="mx-auto max-w-7xl px-4 py-1.5 text-sm sm:px-6">
-        <strong className="font-semibold">Sample data.</strong> Every name, place and number on this
-        page is invented for design. Nothing here is real.
+        <strong className="font-semibold">Sample data.</strong> Every record on this site (names,
+        places, sources and numbers) is invented for design. Nothing in them is real.
       </p>
     </section>
   );

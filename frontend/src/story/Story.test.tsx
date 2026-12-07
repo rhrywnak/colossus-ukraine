@@ -36,7 +36,7 @@ describe("the Changing Story", () => {
     ).toBeTruthy();
     expect(screen.getByText(STORY_NOTE, { exact: false })).toBeTruthy();
     const main = within(screen.getByRole("main"));
-    expect(main.getByRole("link", { name: "How we check facts" }).getAttribute("href")).toBe("/about");
+    expect(main.getByRole("link", { name: "How we check facts" }).getAttribute("href")).toBe("/about#checks");
     await claimItems();
     await waitFor(() => {
       expect(document.title).toBe("The Changing Story — The Living Ledger");
@@ -77,7 +77,7 @@ describe("a claim on the Changing Story", () => {
       const claim = claims.find((c) => c.id === item.id);
       if (claim === undefined) throw new Error(`no claim ${item.id}`);
       const entry = within(item);
-      const of = `the claim of ${formatDate(claim.date)}`;
+      const of = `claim ${claim.id} of ${formatDate(claim.date)}`;
       // The maker's line; the same name is also their source's outlet, a link.
       expect(entry.getAllByText(claim.by).some((element) => element.tagName === "P")).toBe(true);
       expect(entry.getByRole("heading", { level: 2 }).textContent).toBe(claim.claim);
@@ -150,5 +150,42 @@ describe("a claim's own address", () => {
     renderAt(path);
     await claimItems();
     expect(scrolled).toEqual([]);
+  });
+});
+
+describe("a sources line on the Changing Story (R7 carry-over 1)", () => {
+  it("keeps each outlet with its own archived copy, one pair per item, the separator hidden", async () => {
+    renderAt("/story");
+    const items = await claimItems();
+    const c07 = within(items.find((item) => item.id === "c-07") ?? document.body);
+    const list = c07.getAllByRole("list").find((l) => l.getAttribute("aria-labelledby") === "c-07-record-sources");
+    if (list === undefined) throw new Error("no record sources on c-07");
+    const pairs = within(list).getAllByRole("listitem");
+    expect(pairs).toHaveLength(2);
+    const claims = await listClaims();
+    const sources = claims.find((claim) => claim.id === "c-07")?.recordSources ?? [];
+    pairs.forEach((pair, index) => {
+      const source = sources[index];
+      if (source === undefined) throw new Error("missing source");
+      const links = within(pair).getAllByRole("link");
+      expect(links.map((link) => link.getAttribute("href"))).toEqual([source.url, source.archiveUrl]);
+      expect(links[1]?.getAttribute("aria-label")).toContain(`Archived copy of the ${source.outlet} source`);
+    });
+    // The "·" is between pairs only, and screen readers skip it.
+    const dots = [...list.querySelectorAll("[aria-hidden='true']")].map((dot) => dot.textContent);
+    expect(dots).toEqual(["·"]);
+    expect(pairs[0]?.textContent).toContain("·");
+    expect(pairs[1]?.textContent).not.toContain("·");
+  });
+
+  it("gives every source link on the page its own name", async () => {
+    renderAt("/story");
+    await claimItems();
+    const names = screen
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("aria-label") ?? "")
+      .filter((name) => name.includes(" source of "));
+    expect(names.length).toBeGreaterThan(30);
+    expect(new Set(names).size).toBe(names.length);
   });
 });

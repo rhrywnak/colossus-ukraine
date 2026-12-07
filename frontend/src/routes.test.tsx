@@ -22,7 +22,7 @@ const PAGES = [
   { path: "/voices/senator-example-one", heading: "Senator Example One" },
 ];
 
-const BANNER = /Every name, place and number on this page is invented for design/;
+const BANNER = /Every record on this site \(names, places, sources and numbers\) is invented for design\. Nothing in them is real\./;
 
 function currentLinks(): string[] {
   const nav = screen.getByRole("navigation", { name: "Main" });
@@ -79,12 +79,12 @@ describe("every address", () => {
 });
 
 describe("the sample banner", () => {
-  it.each(PAGES.filter((page) => page.path !== "/about"))("is on $path", ({ path }) => {
+  it.each(PAGES)("is on $path", ({ path }) => {
     renderAt(path);
     expect(screen.getByText(BANNER)).toBeTruthy();
   });
 
-  it.each(["/about", "/no-such-page"])("is not on %s", (path) => {
+  it.each(["/no-such-page"])("is not on %s", (path) => {
     renderAt(path);
     expect(screen.queryByText(BANNER)).toBeNull();
   });
@@ -118,12 +118,14 @@ describe("About", () => {
     expect(await screen.findByText("Backend 0.1.0 (test)")).toBeTruthy();
   });
 
-  it.each(["Published by Roman Hrywnak", "How we check facts", "Report an error"])(
-    "is where the footer's %s link goes",
-    async (name) => {
-      const { router, user } = renderAt("/record");
-      await user.click(screen.getByRole("link", { name }));
-      expect(router.state.location.pathname).toBe("/about");
-    },
-  );
+  it.each([
+    ["Published by Roman Hrywnak", "#publisher"],
+    ["How we check facts", "#checks"],
+    ["Report an error", "#report"],
+  ])("is where the footer's %s link goes, to %s", async (name, hash) => {
+    const { router, user } = renderAt("/record");
+    await user.click(within(screen.getByRole("contentinfo")).getByRole("link", { name }));
+    expect(router.state.location.pathname).toBe("/about");
+    expect(router.state.location.hash).toBe(hash);
+  });
 });

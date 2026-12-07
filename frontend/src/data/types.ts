@@ -144,6 +144,20 @@ export interface Counter {
   sample: boolean;
 }
 
+/**
+ * One public correction: when it was made, what changed, and the page it changed. The list is
+ * shown on About; an error is fixed, dated and left visible (CLAUDE.md).
+ */
+export interface Correction {
+  /** `YYYY-MM-DD` */
+  date: string;
+  /** What changed, in one or two sentences. */
+  change: string;
+  /** The page it changed, such as `/record/S-2026-1128-01`. */
+  link: string;
+  sample: boolean;
+}
+
 /** The date the whole data set is as of. */
 export interface DataDate {
   date: string;

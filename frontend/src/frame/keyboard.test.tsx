@@ -11,11 +11,11 @@ function focusedName(): string {
 }
 
 describe("keyboard alone", () => {
-  it("reaches the frame's links and the theme switch, in reading order", async () => {
-    // A page with no links of its own, so the frame's stops run straight into the footer's.
+  it("reaches the frame's links, the theme switch and About's links, in reading order", async () => {
     const { user } = renderAt("/about");
+    await screen.findByText("Total civilians killed and injured");
     const order: string[] = [];
-    for (let i = 0; i < 12; i += 1) {
+    for (let i = 0; i < 18; i += 1) {
       await user.tab();
       order.push(focusedName());
     }
@@ -29,6 +29,13 @@ describe("keyboard alone", () => {
       "The Changing Story",
       "About",
       "Dark mode",
+      // About's own links: the counters' sources (two counters have none).
+      "Example Monitoring Office, source of Total civilians killed and injured",
+      "Example Ombudsman Office, source of Children killed and injured",
+      "Example Children's Registry, source of Children forcibly deported",
+      "Example Statistics Office, source of Civilians living under occupation",
+      "Example Ombudsman Office, source of Prisoners of war and civilian detainees",
+      "Example Reconstruction Agency, source of Civilian infrastructure hit",
       "Published by Roman Hrywnak",
       "How we check facts",
       "Report an error",
