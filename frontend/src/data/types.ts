@@ -92,6 +92,32 @@ export interface Statement {
   /** Required: a statement without an archived copy is refused as a data error. */
   archiveUrl: string;
   category: Category;
+  /** The Changing Story claim it echoes, where one is linked. */
+  claim?: Pick<Claim, "id" | "claim">;
+  sample: boolean;
+}
+
+/**
+ * One claim in the Changing Story: what a Kremlin official or state outlet said, when it was
+ * first said, and what the record shows instead, each with its own sources.
+ */
+export interface Claim {
+  /** `c-NN`, also the claim's anchor on `/story`. */
+  id: string;
+  /** The date it was first made. */
+  date: string;
+  /** Who made it: an official or a state outlet. */
+  by: string;
+  /** The claim in one sentence, in the site's words. */
+  claim: string;
+  /** Their own words, where there are some. */
+  quote?: string;
+  /** At least one, each with an archived copy: a claim is a statement (review D11). */
+  sources: Source[];
+  /** What the record shows instead, in one or two sentences. */
+  recordShows: string;
+  /** At least one. */
+  recordSources: Source[];
   sample: boolean;
 }
 

@@ -1,3 +1,6 @@
+import { Link } from "react-router";
+
+import { claimAnchor } from "../data/story.ts";
 import { formatDate } from "../data/time.ts";
 import type { Statement } from "../data/types.ts";
 import { MONO_LABEL } from "../ui/card.ts";
@@ -19,11 +22,18 @@ export function StatementItem({ statement }: { statement: Statement }) {
         <p>“{statement.quote}”</p>
       </blockquote>
       <p className="mt-3 text-sm text-muted">Said in {statement.where}</p>
-      <p className="mt-3">
-        <span className={`inline-block rounded-md border border-hairline px-2 py-0.5 ${MONO_LABEL}`}>
-          {statement.category.label}
-        </span>
-      </p>
+      {/* A plain mono label with no box: a label that wraps to two lines stays as wide as its
+          text and reads as one tag (R6 carry-over 2; review D6, the alternative, chosen because
+          a bordered chip broke into two separate-looking chips at 375 px). */}
+      <p className={`mt-3 ${MONO_LABEL}`}>{statement.category.label}</p>
+      {statement.claim !== undefined && (
+        <p className="mt-3 text-sm">
+          <span className="text-muted">Echoes the claim:</span>{" "}
+          <Link to={claimAnchor(statement.claim.id)} className={LINK}>
+            {statement.claim.claim}
+          </Link>
+        </p>
+      )}
       <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
         <a href={statement.url} rel="noreferrer" aria-label={`Read the source, ${said}`} className={LINK}>
           Read the source

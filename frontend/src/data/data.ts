@@ -1,5 +1,6 @@
 import {
   checkCategories,
+  checkClaims,
   checkCounter,
   checkHold,
   checkList,
@@ -10,7 +11,7 @@ import {
   checkVoice,
 } from "./check.ts";
 import { loadSample, type Loader } from "./sample.ts";
-import type { Category, Counter, DataDate, Hold, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
+import type { Category, Claim, Counter, DataDate, Hold, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
 
 /**
  * The site's data, by the names the real API calls will have (`listStrikes()`,
@@ -64,12 +65,17 @@ export async function listVoiceFilters(
   return { roles: role, categories: statement };
 }
 
-/** Every statement, each joined to the voice who made it. */
+/** Every statement, each joined to the voice who made it and the claim it echoes, if any. */
 export async function listStatements(load: Loader = loadSample): Promise<Statement[]> {
   const raw = await load();
   const { statement } = checkCategories(raw.categories);
-  const voices = await listVoices(load);
-  return checkList(raw.statements, "statements", (item) => checkStatement(item, statement, voices));
+  const [voices, claims] = await Promise.all([listVoices(load), listClaims(load)]);
+  return checkList(raw.statements, "statements", (item) => checkStatement(item, statement, voices, claims));
+}
+
+/** The Changing Story's claims, in the data's order (the page orders them). */
+export async function listClaims(load: Loader = loadSample): Promise<Claim[]> {
+  return checkClaims((await load()).claims);
 }
 
 export async function listCounters(load: Loader = loadSample): Promise<Counter[]> {

@@ -73,6 +73,35 @@ describe("a person page's statements and reply", () => {
 
 });
 
+describe("a person page's 'Echoes the claim' lines", () => {
+  it("shows the line under the tag of each linked statement, with the claim as a link to its place on /story", async () => {
+    renderAt("/voices/professor-sample-one");
+    const cards = await statementCards();
+    const echoes = cards.map((card) => {
+      const line = within(card).queryByText("Echoes the claim:")?.parentElement;
+      const link = line ? within(line).getByRole("link") : null;
+      return link === null ? null : [link.textContent, link.getAttribute("href")];
+    });
+    // Newest first: 21 March 2026 (no claim), 14 September 2025, 8 May 2024.
+    expect(echoes).toEqual([
+      null,
+      ["The government of Ukraine is not legitimate.", "/story#c-09"],
+      ["Ukraine is not a real nation but part of one people.", "/story#c-03"],
+    ]);
+    // The line comes after the category tag.
+    const second = cards[1];
+    const tag = second ? within(second).getByText("Repeats a Kremlin claim") : null;
+    const line = second ? within(second).getByText("Echoes the claim:") : null;
+    expect(tag && line && tag.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("shows no line on a person none of whose statements is linked", async () => {
+    renderAt("/voices/senator-example-one");
+    await statementCards();
+    expect(screen.queryByText("Echoes the claim:")).toBeNull();
+  });
+});
+
 describe("a person page's links and frame", () => {
   it("goes back to the whole list when the reader came from elsewhere", async () => {
     const { router, user } = renderAt("/voices/senator-example-one");

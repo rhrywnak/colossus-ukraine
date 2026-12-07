@@ -71,7 +71,7 @@ export function Voices({ load = loadVoices }: { load?: () => Promise<VoicesData>
         title="Public Voices"
         line="Public figures who call for Ukraine's surrender or repeat Kremlin claims, in their own words."
       />
-      <NoMotivesNote />
+      <NoMotivesNote className="max-w-2xl" />
       <Loaded
         state={state}
         loading="Loading public voices…"

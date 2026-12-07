@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { checkCounter, checkHold, checkStrike, checkStrikeFilter, checkStrikeFilters, isIsoDate } from "./check.ts";
+import {
+  checkClaim,
+  checkClaims,
+  checkCounter,
+  checkHold,
+  checkStatement,
+  checkStrike,
+  checkStrikeFilter,
+  checkStrikeFilters,
+  isIsoDate,
+} from "./check.ts";
 
 const HOMES = [{ key: "homes", label: "Homes" }];
 
@@ -155,5 +165,98 @@ describe("checkStrikeFilters", () => {
 
   it("reads the filters without needing the other category lists", () => {
     expect(checkStrikeFilters({ strike, strikeFilter: [homes] })).toHaveLength(1);
+  });
+});
+
+const archived = { ...goodSource, archiveUrl: "https://example.org/archive/a" };
+
+const goodClaim = {
+  id: "c-01",
+  date: "2014-03-04",
+  by: "Spokesperson Example",
+  claim: "A sample claim.",
+  quote: "Sample words.",
+  sources: [archived],
+  recordShows: "Sample record: a sample line.",
+  recordSources: [goodSource],
+  sample: true,
+};
+
+describe("checkClaim", () => {
+  it("reads a good claim, with its quote and both sets of sources", () => {
+    const claim = checkClaim(goodClaim);
+    expect(claim.quote).toBe("Sample words.");
+    expect(claim.sources).toHaveLength(1);
+    expect(claim.recordSources).toHaveLength(1);
+  });
+
+  it("reads a claim with no quote", () => {
+    expect(checkClaim({ ...goodClaim, quote: undefined }).quote).toBeUndefined();
+  });
+
+  it.each([
+    [{ sources: [] }, "claim c-01: has no source"],
+    [{ recordSources: [] }, "claim c-01: has no source for what the record shows"],
+    [{ sources: [goodSource] }, "claim c-01: sources include one without an archived copy"],
+    [{ id: "C7" }, "a claim: id is not a claim id"],
+    [{ date: "2014-02-30" }, "claim c-01: date is not a date"],
+    [{ recordShows: undefined }, "claim c-01: recordShows is not text"],
+    [{ sources: undefined }, "claim c-01: sources is not a list"],
+  ])("refuses %o, naming the claim and what is wrong", (change, message) => {
+    expect(() => checkClaim({ ...goodClaim, ...change })).toThrow(message);
+  });
+});
+
+describe("checkClaims", () => {
+  it("reads distinct ids", () => {
+    expect(checkClaims([goodClaim, { ...goodClaim, id: "c-02" }]).map((c) => c.id)).toEqual(["c-01", "c-02"]);
+  });
+
+  it("refuses an id used twice", () => {
+    expect(() => checkClaims([goodClaim, { ...goodClaim, id: "c-02" }, goodClaim])).toThrow(
+      "claim c-01: id is used twice",
+    );
+  });
+});
+
+describe("checkStatement's claim link", () => {
+  const LAND = [{ key: "give-up-land", label: "Calls for Ukraine to give up land" }];
+  const voice = {
+    slug: "senator-example-one",
+    name: "Senator Example One",
+    role: { key: "legislator", label: "Legislator" },
+    country: "Example Country A",
+    organisation: "Example Senate",
+    description: "A sample legislator.",
+    reply: "",
+    sample: true,
+  };
+  const claims = [checkClaim(goodClaim)];
+  const statement = {
+    id: "ST-04",
+    voice: "senator-example-one",
+    date: "2024-03-02",
+    quote: "Sample words.",
+    where: "Example News interview",
+    url: "https://example.org/s",
+    archiveUrl: "https://example.org/archive/s",
+    category: "give-up-land",
+    sample: true,
+  };
+
+  it("joins the claim it names", () => {
+    const read = checkStatement({ ...statement, claimId: "c-01" }, LAND, [voice], claims);
+    expect(read.claim).toEqual({ id: "c-01", claim: "A sample claim." });
+  });
+
+  it("reads no claimId, or an empty one, as no claim", () => {
+    expect(checkStatement(statement, LAND, [voice], claims).claim).toBeUndefined();
+    expect(checkStatement({ ...statement, claimId: "" }, LAND, [voice], claims).claim).toBeUndefined();
+  });
+
+  it("refuses a claimId that names no claim", () => {
+    expect(() => checkStatement({ ...statement, claimId: "c-99" }, LAND, [voice], claims)).toThrow(
+      'statement ST-04: claimId "c-99" is not a known claim',
+    );
   });
 });

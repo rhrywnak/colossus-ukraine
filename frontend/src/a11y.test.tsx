@@ -24,6 +24,7 @@ const PATHS = [
   "/voices/minister-example-two",
   "/voices/example-one",
   "/story",
+  "/story#c-07",
   "/about",
   "/no-such-page",
 ];
@@ -55,6 +56,8 @@ describe("accessibility (axe)", () => {
       // Public Voices' list, and a person page's statements (or its not-found page).
       if (path.startsWith("/voices?") || path === "/voices") await screen.findByRole("status");
       if (path.startsWith("/voices/")) await screen.findByText(/^(Statements|Go to the home page)$/);
+      // The Changing Story's timeline.
+      if (path.startsWith("/story")) await screen.findByRole("list", { name: "Claims, oldest first" });
       expect(await violations()).toEqual([]);
     });
   }

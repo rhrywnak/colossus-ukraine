@@ -1,4 +1,4 @@
-import type { Category, Counter, Figure, Hold, Source, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
+import type { Category, Claim, Counter, Figure, Hold, Source, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
 
 /**
  * The checks every record passes before a page sees it, as `fetchHealth` checks the backend's
@@ -20,8 +20,9 @@ class Fields {
     this.values = raw as Record<string, unknown>;
   }
 
+  /** Throws "strike S-…: killed is not a whole number"; with no field, "claim c-01: has no source". */
   fail(field: string, what: string): never {
-    throw new Error(`${this.name}: ${field} ${what}`);
+    throw new Error(field === "" ? `${this.name}: ${what}` : `${this.name}: ${field} ${what}`);
   }
 
   has(field: string): boolean {
@@ -178,13 +179,20 @@ export function checkVoice(raw: unknown, roles: Category[]): Voice {
   };
 }
 
-export function checkStatement(raw: unknown, categories: Category[], voices: Voice[]): Statement {
+/**
+ * A statement, joined to the voice who made it and, where it names one, the claim it echoes.
+ * A `claimId` that names no claim is refused, so an "Echoes the claim" link never leads nowhere.
+ */
+export function checkStatement(raw: unknown, categories: Category[], voices: Voice[], claims: Claim[]): Statement {
   const id = new Fields(raw, "a statement").pattern("id", /^ST-\d{2,}$/, "a statement id");
   // Typed explicitly so that `f.fail(...)`, which never returns, narrows `voice` below.
   const f: Fields = new Fields(raw, `statement ${id}`);
   const slug = f.text("voice");
   const voice = voices.find((v) => v.slug === slug);
   if (voice === undefined) f.fail("voice", `"${slug}" is not a known public voice`);
+  const claimId = f.optionalText("claimId");
+  const claim = claimId === undefined ? undefined : claims.find((c) => c.id === claimId);
+  if (claimId !== undefined && claim === undefined) f.fail("claimId", `"${claimId}" is not a known claim`);
   return {
     id,
     voice: { slug: voice.slug, name: voice.name, role: voice.role },
@@ -195,8 +203,52 @@ export function checkStatement(raw: unknown, categories: Category[], voices: Voi
     // Required: a statement is shown only with its original link and an archived copy (CLAUDE.md).
     archiveUrl: f.url("archiveUrl"),
     category: f.category("category", categories),
+    claim: claim === undefined ? undefined : { id: claim.id, claim: claim.claim },
     sample: f.flag("sample"),
   };
+}
+
+/** A list of sources that must not be empty: `what` says which list, for the error. */
+function sourcesOf(f: Fields, field: string, owner: string, what: string): Source[] {
+  const sources = f.list(field).map((source) => checkSource(source, owner));
+  if (sources.length === 0) f.fail("", `has no source${what}`);
+  return sources;
+}
+
+/**
+ * One Changing Story claim. It needs at least one source and at least one source for what the
+ * record shows. The claim is a statement, so each of its own sources needs an archived copy
+ * (CLAUDE.md; R6 review D11); the record's sources may have one, as a strike's may.
+ */
+export function checkClaim(raw: unknown): Claim {
+  const id = new Fields(raw, "a claim").pattern("id", /^c-\d{2,}$/, "a claim id");
+  const f = new Fields(raw, `claim ${id}`);
+  const sources = sourcesOf(f, "sources", `claim ${id}`, "");
+  if (sources.some((source) => source.archiveUrl === undefined)) {
+    f.fail("sources", "include one without an archived copy");
+  }
+  return {
+    id,
+    date: f.date("date"),
+    by: f.text("by"),
+    claim: f.text("claim"),
+    quote: f.optionalText("quote"),
+    sources,
+    recordShows: f.text("recordShows"),
+    recordSources: sourcesOf(f, "recordSources", `what the record shows on claim ${id}`, " for what the record shows"),
+    sample: f.flag("sample"),
+  };
+}
+
+/** Every claim. Ids must be unique: each is an anchor on `/story` and a statement's link. */
+export function checkClaims(raw: unknown): Claim[] {
+  const claims = checkList(raw, "claims", checkClaim);
+  const seen = new Set<string>();
+  for (const claim of claims) {
+    if (seen.has(claim.id)) throw new Error(`claim ${claim.id}: id is used twice`);
+    seen.add(claim.id);
+  }
+  return claims;
 }
 
 function checkFigure(raw: unknown, name: string): Figure {

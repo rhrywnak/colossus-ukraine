@@ -41,6 +41,7 @@
     "url": "https://example.org/statements/st-04",
     "archiveUrl": "https://example.org/archive/st-04",
     "category": "kremlin-claim",
+    "claimId": "c-07",
     "sample": true
   },
   {
@@ -63,6 +64,7 @@
     "url": "https://example.org/statements/st-06",
     "archiveUrl": "https://example.org/archive/st-06",
     "category": "not-a-nation",
+    "claimId": "c-03",
     "sample": true
   },
   {
@@ -74,6 +76,7 @@
     "url": "https://example.org/statements/st-07",
     "archiveUrl": "https://example.org/archive/st-07",
     "category": "kremlin-claim",
+    "claimId": "c-09",
     "sample": true
   },
   {
@@ -107,6 +110,7 @@
     "url": "https://example.org/statements/st-10",
     "archiveUrl": "https://example.org/archive/st-10",
     "category": "denies-attacks",
+    "claimId": "c-10",
     "sample": true
   },
   {
@@ -151,6 +155,7 @@
     "url": "https://example.org/statements/st-14",
     "archiveUrl": "https://example.org/archive/st-14",
     "category": "not-a-nation",
+    "claimId": "c-03",
     "sample": true
   },
   {
@@ -184,6 +189,7 @@
     "url": "https://example.org/statements/st-17",
     "archiveUrl": "https://example.org/archive/st-17",
     "category": "kremlin-claim",
+    "claimId": "c-08",
     "sample": true
   },
   {
@@ -228,6 +234,7 @@
     "url": "https://example.org/statements/st-21",
     "archiveUrl": "https://example.org/archive/st-21",
     "category": "kremlin-claim",
+    "claimId": "c-07",
     "sample": true
   }
 ]

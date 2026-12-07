@@ -2,6 +2,10 @@
 
 Two lines per session, newest first: what was done, what is next.
 
+## 2026-12-07
+- Done: R6 The Changing Story (branch r6-story): ten sample claims on a timeline, oldest first, each with its sources, "What the record shows" and "Repeated by"; per-claim anchors; "Echoes the claim" on person pages; claim checks in check.ts; the person page's note widened and its category tag made a plain label.
+- Next: the architect checks /story, /story#c-07 and two person pages in both themes, then the primary user merges r6-story; then R7 (About).
+
 ## 2026-12-06
 - Done: R5 Public Voices and a person page (branch r5-voices): role, country and category pills kept in the URL; person cards in lined-up rows; person pages with right of reply, the no-motives note and every statement with source and archive links; statements now require an archived copy.
 - Next: the architect checks /voices and two person pages in both themes, then the primary user merges r5-voices; then R6 (The Changing Story), which adds "Echoes the claim".

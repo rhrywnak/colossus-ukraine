@@ -13,7 +13,7 @@ function focusedName(): string {
 describe("keyboard alone", () => {
   it("reaches the frame's links and the theme switch, in reading order", async () => {
     // A page with no links of its own, so the frame's stops run straight into the footer's.
-    const { user } = renderAt("/story");
+    const { user } = renderAt("/about");
     const order: string[] = [];
     for (let i = 0; i < 12; i += 1) {
       await user.tab();
@@ -96,8 +96,21 @@ describe("keyboard alone on Public Voices", () => {
     const { user } = renderAt("/voices/example-host-three");
     await screen.findByRole("heading", { level: 2, name: "Statements" });
     const everyStop = [...document.querySelectorAll("a[href], button")];
-    // 9 frame stops, the back link, the note's link, 4 × 2 statement links, "Report it", 3 footer links.
-    expect(everyStop).toHaveLength(23);
+    // 9 frame stops, the back link, the note's link, 4 × 2 statement links, 1 echo link,
+    // "Report it", 3 footer links.
+    expect(everyStop).toHaveLength(24);
+    expect(await tabThrough(user, everyStop.length)).toEqual(everyStop);
+  });
+});
+
+describe("keyboard alone on the Changing Story", () => {
+  it("reaches every link on /story, in reading order", async () => {
+    const { user } = renderAt("/story");
+    await screen.findByRole("list", { name: "Claims, oldest first" });
+    const everyStop = [...document.querySelectorAll("a[href], button")];
+    // 9 frame stops, the note's link; per claim "Link to this claim", 1 source and 2 record
+    // sources each with an archived copy (10 × 7 = 70); 7 "Repeated by" names; 3 footer links.
+    expect(everyStop).toHaveLength(90);
     expect(await tabThrough(user, everyStop.length)).toEqual(everyStop);
   });
 });

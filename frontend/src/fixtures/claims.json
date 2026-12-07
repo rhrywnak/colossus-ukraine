@@ -1,0 +1,337 @@
+[
+  {
+    "id": "c-01",
+    "date": "2014-03-04",
+    "by": "Spokesperson Example",
+    "claim": "The armed men in the region are local volunteers, not its own forces.",
+    "quote": "None of our soldiers are there.",
+    "sources": [
+      {
+        "outlet": "Spokesperson Example",
+        "url": "https://example.org/claims/c-01-a",
+        "published": "2014-03-04",
+        "archiveUrl": "https://example.org/archive/claims/c-01-a",
+        "language": "ru"
+      }
+    ],
+    "recordShows": "Sample record: two sample outlets later published the men's unit markings and the units' own statements.",
+    "recordSources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/claims/c-01-b",
+        "published": "2014-04-03",
+        "archiveUrl": "https://example.org/archive/claims/c-01-b",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/claims/c-01-c",
+        "published": "2014-04-03",
+        "archiveUrl": "https://example.org/archive/claims/c-01-c",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "c-02",
+    "date": "2015-06-10",
+    "by": "Example State Broadcaster",
+    "claim": "The fighting in the east is a local conflict in which it takes no part.",
+    "sources": [
+      {
+        "outlet": "Example State Broadcaster",
+        "url": "https://example.org/claims/c-02-a",
+        "published": "2015-06-10",
+        "archiveUrl": "https://example.org/archive/claims/c-02-a",
+        "language": "ru"
+      }
+    ],
+    "recordShows": "Sample record: sample reports from that year list its soldiers and weapons captured in the east.",
+    "recordSources": [
+      {
+        "outlet": "Example Daily",
+        "url": "https://example.org/claims/c-02-b",
+        "published": "2015-07-10",
+        "archiveUrl": "https://example.org/archive/claims/c-02-b",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Monitor",
+        "url": "https://example.org/claims/c-02-c",
+        "published": "2015-07-10",
+        "archiveUrl": "https://example.org/archive/claims/c-02-c",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "c-03",
+    "date": "2019-05-16",
+    "by": "Example State News Agency",
+    "claim": "Ukraine is not a real nation but part of one people.",
+    "quote": "There is no separate people there, and there never was.",
+    "sources": [
+      {
+        "outlet": "Example State News Agency",
+        "url": "https://example.org/claims/c-03-a",
+        "published": "2019-05-16",
+        "archiveUrl": "https://example.org/archive/claims/c-03-a",
+        "language": "ru"
+      }
+    ],
+    "recordShows": "Sample record: the sources record Ukraine's own vote for independence and its recognition as a state.",
+    "recordSources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/claims/c-03-b",
+        "published": "2019-06-15",
+        "archiveUrl": "https://example.org/archive/claims/c-03-b",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/claims/c-03-c",
+        "published": "2019-06-15",
+        "archiveUrl": "https://example.org/archive/claims/c-03-c",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "c-04",
+    "date": "2021-11-12",
+    "by": "Spokesperson Example",
+    "claim": "The troops near the border are on routine exercises and will return to base.",
+    "sources": [
+      {
+        "outlet": "Spokesperson Example",
+        "url": "https://example.org/claims/c-04-a",
+        "published": "2021-11-12",
+        "archiveUrl": "https://example.org/archive/claims/c-04-a",
+        "language": "ru"
+      }
+    ],
+    "recordShows": "Sample record: sample satellite images in two outlets show the troops still near the border three months later.",
+    "recordSources": [
+      {
+        "outlet": "Example Daily",
+        "url": "https://example.org/claims/c-04-b",
+        "published": "2021-12-12",
+        "archiveUrl": "https://example.org/archive/claims/c-04-b",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Monitor",
+        "url": "https://example.org/claims/c-04-c",
+        "published": "2021-12-12",
+        "archiveUrl": "https://example.org/archive/claims/c-04-c",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "c-05",
+    "date": "2022-02-18",
+    "by": "Deputy Minister Example",
+    "claim": "There is no plan to attack Ukraine.",
+    "quote": "We are not going to attack anyone.",
+    "sources": [
+      {
+        "outlet": "Deputy Minister Example",
+        "url": "https://example.org/claims/c-05-a",
+        "published": "2022-02-18",
+        "archiveUrl": "https://example.org/archive/claims/c-05-a",
+        "language": "ru"
+      }
+    ],
+    "recordShows": "Sample record: six days later, two sample outlets reported the attack beginning.",
+    "recordSources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/claims/c-05-b",
+        "published": "2022-03-20",
+        "archiveUrl": "https://example.org/archive/claims/c-05-b",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/claims/c-05-c",
+        "published": "2022-03-20",
+        "archiveUrl": "https://example.org/archive/claims/c-05-c",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "c-06",
+    "date": "2022-02-24",
+    "by": "Example State Broadcaster",
+    "claim": "The operation is limited to protecting people in the east.",
+    "sources": [
+      {
+        "outlet": "Example State Broadcaster",
+        "url": "https://example.org/claims/c-06-a",
+        "published": "2022-02-24",
+        "archiveUrl": "https://example.org/archive/claims/c-06-a",
+        "language": "ru"
+      }
+    ],
+    "recordShows": "Sample record: sample reports from the first week record strikes across the whole country, including Sample Town A in the west.",
+    "recordSources": [
+      {
+        "outlet": "Example Daily",
+        "url": "https://example.org/claims/c-06-b",
+        "published": "2022-03-26",
+        "archiveUrl": "https://example.org/archive/claims/c-06-b",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Monitor",
+        "url": "https://example.org/claims/c-06-c",
+        "published": "2022-03-26",
+        "archiveUrl": "https://example.org/archive/claims/c-06-c",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "c-07",
+    "date": "2022-04-02",
+    "by": "Spokesperson Example",
+    "claim": "The war is a defensive answer to the alliance's expansion.",
+    "quote": "We were left with no other choice.",
+    "sources": [
+      {
+        "outlet": "Spokesperson Example",
+        "url": "https://example.org/claims/c-07-a",
+        "published": "2022-04-02",
+        "archiveUrl": "https://example.org/archive/claims/c-07-a",
+        "language": "ru"
+      }
+    ],
+    "recordShows": "Sample record: the sources list the alliance's statements of the time, which offered talks, and no member's plan to attack.",
+    "recordSources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/claims/c-07-b",
+        "published": "2022-05-02",
+        "archiveUrl": "https://example.org/archive/claims/c-07-b",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/claims/c-07-c",
+        "published": "2022-05-02",
+        "archiveUrl": "https://example.org/archive/claims/c-07-c",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "c-08",
+    "date": "2022-09-30",
+    "by": "Example State News Agency",
+    "claim": "The people of the occupied regions voted to join it.",
+    "sources": [
+      {
+        "outlet": "Example State News Agency",
+        "url": "https://example.org/claims/c-08-a",
+        "published": "2022-09-30",
+        "archiveUrl": "https://example.org/archive/claims/c-08-a",
+        "language": "ru"
+      }
+    ],
+    "recordShows": "Sample record: sample observers in two outlets report the vote was held under occupation, with soldiers at polling places.",
+    "recordSources": [
+      {
+        "outlet": "Example Daily",
+        "url": "https://example.org/claims/c-08-b",
+        "published": "2022-10-30",
+        "archiveUrl": "https://example.org/archive/claims/c-08-b",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Monitor",
+        "url": "https://example.org/claims/c-08-c",
+        "published": "2022-10-30",
+        "archiveUrl": "https://example.org/archive/claims/c-08-c",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "c-09",
+    "date": "2024-08-20",
+    "by": "Example State Broadcaster",
+    "claim": "The government of Ukraine is not legitimate.",
+    "sources": [
+      {
+        "outlet": "Example State Broadcaster",
+        "url": "https://example.org/claims/c-09-a",
+        "published": "2024-08-20",
+        "archiveUrl": "https://example.org/archive/claims/c-09-a",
+        "language": "ru"
+      }
+    ],
+    "recordShows": "Sample record: the sources record the government's election and its recognition by other states.",
+    "recordSources": [
+      {
+        "outlet": "Example News",
+        "url": "https://example.org/claims/c-09-b",
+        "published": "2024-09-19",
+        "archiveUrl": "https://example.org/archive/claims/c-09-b",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Wire",
+        "url": "https://example.org/claims/c-09-c",
+        "published": "2024-09-19",
+        "archiveUrl": "https://example.org/archive/claims/c-09-c",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  },
+  {
+    "id": "c-10",
+    "date": "2026-02-10",
+    "by": "Example State Television",
+    "claim": "Reports of strikes on homes are staged.",
+    "quote": "These pictures are made for foreign cameras.",
+    "sources": [
+      {
+        "outlet": "Example State Television",
+        "url": "https://example.org/claims/c-10-a",
+        "published": "2026-02-10",
+        "archiveUrl": "https://example.org/archive/claims/c-10-a",
+        "language": "ru"
+      }
+    ],
+    "recordShows": "Sample record: two sample outlets record the strike on homes in Sample Town B, with photographs and the names of the dead.",
+    "recordSources": [
+      {
+        "outlet": "Example Daily",
+        "url": "https://example.org/claims/c-10-b",
+        "published": "2026-03-12",
+        "archiveUrl": "https://example.org/archive/claims/c-10-b",
+        "language": "en"
+      },
+      {
+        "outlet": "Sample Monitor",
+        "url": "https://example.org/claims/c-10-c",
+        "published": "2026-03-12",
+        "archiveUrl": "https://example.org/archive/claims/c-10-c",
+        "language": "en"
+      }
+    ],
+    "sample": true
+  }
+]

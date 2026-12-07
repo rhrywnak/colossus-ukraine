@@ -3,29 +3,21 @@ import { describe, expect, it } from "vitest";
 
 import { listVoiceFilters, listVoices } from "../data/data.ts";
 import { renderAt } from "../test/renderAt.tsx";
+import { BANNED, CAUSAL, ownWords } from "../test/words.ts";
 import { NO_MOTIVES } from "../ui/NoMotivesNote.tsx";
 
 /**
- * The site's own words never describe a person's motives, loyalty or character (R5
- * instructions; UI reference §8). Such words may appear only inside a person's own words: the
- * quotes and the reply, which are removed before the check.
+ * The site's own words never describe a person's motives, loyalty or character, and say nothing
+ * caused anything (R5 and R6 instructions; UI reference §8). Such words may appear only inside a
+ * person's own words: the quotes and the reply, which `ownWords()` removes before the check.
  */
-const BANNED =
-  /\b(traitors?|treason\w*|treacher\w*|puppets?|shills?|apologists?|agents?|stooges?|propagandists?|collaborators?|mouthpieces?|lackeys?|useful idiots?|sympathi[sz]ers?|\w*loyal\w*|paid by|bought|liars?|lies|lying|sell-?outs?|sold out)\b/i;
-
-/** The page's own text, without the frame and without the quotes and the reply. */
-function ownWords(): string {
-  const main = screen.getByRole("main").cloneNode(true);
-  if (!(main instanceof HTMLElement)) throw new Error("no main");
-  for (const quote of main.querySelectorAll("q, blockquote")) quote.remove();
-  return main.textContent;
-}
 
 describe("the Public Voices pages' own words", () => {
   it("are what the check looks for: the banned words are caught", () => {
     expect("a Kremlin puppet").toMatch(BANNED);
     expect("Senator Example One is disloyal").toMatch(BANNED);
     expect("We do not judge motives.").not.toMatch(BANNED);
+    expect("They called it a lie.").toMatch(BANNED);
   });
 
   it("on /voices, and under each category, carry the note and no word about motive or character", async () => {
@@ -46,6 +38,8 @@ describe("the Public Voices pages' own words", () => {
       expect(screen.getByText(NO_MOTIVES, { exact: false })).toBeTruthy();
       expect(screen.getByRole("heading", { level: 2, name: "Right of reply" })).toBeTruthy();
       expect(ownWords()).not.toMatch(BANNED);
+      // The "Echoes the claim" lines are the site's words too.
+      expect(ownWords()).not.toMatch(CAUSAL);
       cleanup();
     }
   });

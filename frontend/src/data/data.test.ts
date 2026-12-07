@@ -4,6 +4,7 @@ import {
   dataAsOf,
   getStrike,
   getVoice,
+  listClaims,
   listCounters,
   listHolds,
   listStatements,
@@ -65,9 +66,47 @@ describe("the sample data keeps the sample rules", () => {
       ...(await listVoices()),
       ...(await listStatements()),
       ...(await listCounters()),
+      ...(await listClaims()),
     ];
     expect(records.every((record) => record.sample)).toBe(true);
     expect(await dataAsOf()).toEqual({ date: "2026-12-01", sample: true });
+  });
+});
+
+describe("the sample claims", () => {
+  it("are 10, from 2014 to 2026, each with a 'record shows' line that says it is sample", async () => {
+    const claims = await listClaims();
+    expect(claims).toHaveLength(10);
+    const years = claims.map((c) => Number(c.date.slice(0, 4)));
+    expect(Math.min(...years)).toBe(2014);
+    expect(Math.max(...years)).toBe(2026);
+    expect(claims.every((c) => c.recordShows.startsWith("Sample record:"))).toBe(true);
+  });
+
+  it("are echoed by 7 statements, 4 of them in 'Repeats a Kremlin claim'", async () => {
+    const linked = (await listStatements()).filter((s) => s.claim !== undefined);
+    expect(linked).toHaveLength(7);
+    expect(linked.filter((s) => s.category.label === "Repeats a Kremlin claim")).toHaveLength(4);
+  });
+});
+
+describe("bad claims are refused as data errors", () => {
+  it("a duplicate claim id stops the claims and the statements that link to them", async () => {
+    const claims = await listClaims();
+    const load = withChange({ claims: [...claims, claims[0]] });
+    await expect(listClaims(load)).rejects.toThrow("claim c-01: id is used twice");
+    await expect(listStatements(load)).rejects.toThrow("claim c-01: id is used twice");
+  });
+
+  it("a statement that links to no claim is refused", async () => {
+    const { statements } = await loadSample();
+    if (!Array.isArray(statements)) throw new Error("the statements are not a list");
+    const changed: unknown[] = statements.map((s: unknown, i) =>
+      i === 0 && typeof s === "object" ? { ...s, claimId: "c-99" } : s,
+    );
+    await expect(listStatements(withChange({ statements: changed }))).rejects.toThrow(
+      'statement ST-01: claimId "c-99" is not a known claim',
+    );
   });
 });
 

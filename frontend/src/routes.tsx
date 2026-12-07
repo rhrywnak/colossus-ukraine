@@ -4,9 +4,9 @@ import { Layout, type PageHandle } from "./frame/Layout.tsx";
 import { Home } from "./home/Home.tsx";
 import { About } from "./pages/About.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
-import { Placeholder } from "./pages/Placeholder.tsx";
 import { Record } from "./record/Record.tsx";
 import { StrikePage } from "./record/StrikePage.tsx";
+import { Story } from "./story/Story.tsx";
 import { PersonPage } from "./voices/PersonPage.tsx";
 import { Voices } from "./voices/Voices.tsx";
 import { HoldPage } from "./withheld/HoldPage.tsx";
@@ -16,8 +16,9 @@ import { Withheld } from "./withheld/Withheld.tsx";
 const sample = { sample: true } satisfies PageHandle;
 
 /**
- * Every page of the site, by address, inside the shared frame (`Layout`). Each placeholder is
- * replaced by its real page in R6–R7 (Home arrived in R2, the Record in R3, Withheld in R4, Public Voices in R5); the addresses stay. `*` catches every other address.
+ * Every page of the site, by address, inside the shared frame (`Layout`). About is a
+ * placeholder until R7 (Home arrived in R2, the Record in R3, Withheld in R4, Public Voices in R5,
+ * the Changing Story in R6); the addresses stay. `*` catches every other address.
  */
 export const routes: RouteObject[] = [
   {
@@ -61,12 +62,7 @@ export const routes: RouteObject[] = [
       {
         path: "story",
         handle: sample,
-        element: (
-          <Placeholder
-            title="The Changing Story"
-            line="How the Kremlin's reasons for the war have changed, in its own words."
-          />
-        ),
+        element: <Story />,
       },
       { path: "about", element: <About /> },
       { path: "*", element: <NotFound /> },

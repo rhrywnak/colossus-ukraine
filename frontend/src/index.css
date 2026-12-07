@@ -124,8 +124,9 @@
     background-color: var(--page);
     color: var(--text);
     font-family: var(--font-sans);
-    /* Keeps a focused or anchored element clear of the sticky header (WCAG 2.2, 2.4.11). */
-    scroll-padding-top: 7.5rem;
+    /* Keeps a focused or anchored element clear of the sticky header (WCAG 2.2, 2.4.11). Below
+       768 px the header is two rows, 95.5 px tall; 6.5rem leaves the same 8 px gap as above. */
+    scroll-padding-top: 6.5rem;
   }
 
   @media (min-width: 48rem) {
