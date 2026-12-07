@@ -8,7 +8,13 @@ import { heldUntil, strikesDuring, type TimelineStrike } from "../data/withheld.
 /** The timeline's one label, word for word as approved: dates side by side, never a cause. */
 export const TIMELINE_LABEL = "Strikes recorded in the same period (from The Record)";
 
-const LINK = "font-medium text-accent underline underline-offset-4";
+/**
+ * A strike line's link, quieter than the site's accent links so eight of them do not crowd the
+ * card: the town in the text colour with a thin hairline underline, turning to the accent on
+ * hover and focus. The focus ring is the site's own (index.css).
+ */
+const STRIKE_LINK =
+  "underline decoration-hairline decoration-1 underline-offset-4 hover:text-accent hover:decoration-accent focus-visible:text-accent focus-visible:decoration-accent";
 
 /** Row 2: a dot per strike at its place along the span (see `HoldTimeline` on why it is hidden). */
 function Dots({ during }: { during: TimelineStrike[] }) {
@@ -33,11 +39,12 @@ function Dots({ during }: { during: TimelineStrike[] }) {
 function StrikeList({ during }: { during: TimelineStrike[] }) {
   if (during.length === 0) return <p className="mt-4 text-muted">No strikes recorded in this period.</p>;
   return (
-    <ul className="mt-4 space-y-1.5">
+    // Newspaper columns, so the dates run down the first column, then the second, in time order.
+    <ul className="mt-4 gap-x-8 md:columns-2">
       {during.map(({ strike }) => (
-        <li key={strike.id}>
-          <Link to={`/record/${strike.id}`} className={LINK}>
-            <span className="font-mono text-sm">{formatDate(strike.date)}</span> · {strike.town}
+        <li key={strike.id} className="mb-1.5 break-inside-avoid">
+          <Link to={`/record/${strike.id}`} className={STRIKE_LINK}>
+            <span className="font-mono text-xs text-muted">{formatDate(strike.date)}</span> · {strike.town}
           </Link>
         </li>
       ))}

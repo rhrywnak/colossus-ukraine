@@ -28,12 +28,15 @@ const loadHold = async (id: string): Promise<HoldData> => {
 const H2 = "font-display text-2xl leading-[1.2] font-bold tracking-[-0.01em]";
 const LINK = "font-medium text-accent underline underline-offset-4";
 
-/** One labelled fact: "Held by: Example Executive Office". `mono` sets the value as a date. */
-function Fact({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
+/**
+ * One labelled fact: "Held by: Example Executive Office". Values, dates included, are Inter;
+ * `amount` sets the value in Newsreader bold, as amounts are on the Withheld cards.
+ */
+function Fact({ label, value, amount = false }: { label: string; value: string; amount?: boolean }) {
   return (
     <div>
       <dt className={MONO_LABEL}>{label}</dt>
-      <dd className={`mt-1 ${mono ? "font-mono text-sm" : ""}`}>{value}</dd>
+      <dd className={`mt-1 ${amount ? "font-serif text-xl font-bold" : ""}`}>{value}</dd>
     </div>
   );
 }
@@ -43,12 +46,12 @@ function HoldFacts({ hold, today }: { hold: Hold; today: string }) {
   const releasedOn = releasedBy(hold, today);
   return (
     <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
-      {hold.amount !== undefined && <Fact label="Amount" value={hold.amount} />}
+      {hold.amount !== undefined && <Fact label="Amount" value={hold.amount} amount />}
       <Fact label="Approved by" value={`${hold.approvedBy}, ${formatDate(hold.approvedOn)}`} />
       <Fact label="Paid for by" value={hold.paidBy} />
       <Fact label="Held by" value={hold.heldBy} />
-      <Fact label="Held since" value={formatDate(hold.heldSince)} mono />
-      {releasedOn !== undefined && <Fact label="Released on" value={formatDate(releasedOn)} mono />}
+      <Fact label="Held since" value={formatDate(hold.heldSince)} />
+      {releasedOn !== undefined && <Fact label="Released on" value={formatDate(releasedOn)} />}
     </dl>
   );
 }

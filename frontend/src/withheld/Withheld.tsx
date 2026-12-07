@@ -8,7 +8,7 @@ import { useLoad } from "../data/useLoad.ts";
 import { released, warnNotBegun, withheldCount } from "../data/withheld.ts";
 import { PageHeading } from "../pages/PageHeading.tsx";
 import { Loaded } from "../ui/Loaded.tsx";
-import { HoldCard } from "./HoldCard.tsx";
+import { HoldList } from "./HoldCard.tsx";
 
 /** The holds on the page: ongoing (longest-held first), then released (latest release first). */
 function HoldLists({ holds, today }: { holds: Hold[]; today: string }) {
@@ -26,26 +26,14 @@ function HoldLists({ holds, today }: { holds: Hold[]; today: string }) {
       {held.length === 0 ? (
         <p className="text-muted">No support is being held back now.</p>
       ) : (
-        <ul className="grid gap-4">
-          {held.map((hold) => (
-            <li key={hold.id}>
-              <HoldCard hold={hold} today={today} />
-            </li>
-          ))}
-        </ul>
+        <HoldList holds={held} today={today} />
       )}
       {done.length > 0 && (
         <section aria-labelledby="released" className="mt-10">
           <h2 id="released" className="mb-4 font-display text-xl font-bold tracking-[-0.01em]">
             Released
           </h2>
-          <ul className="grid gap-4">
-            {done.map((hold) => (
-              <li key={hold.id}>
-                <HoldCard hold={hold} today={today} />
-              </li>
-            ))}
-          </ul>
+          <HoldList holds={done} today={today} />
         </section>
       )}
     </>
