@@ -7,13 +7,15 @@ import { NotFound } from "./pages/NotFound.tsx";
 import { Placeholder } from "./pages/Placeholder.tsx";
 import { Record } from "./record/Record.tsx";
 import { StrikePage } from "./record/StrikePage.tsx";
+import { HoldPage } from "./withheld/HoldPage.tsx";
+import { Withheld } from "./withheld/Withheld.tsx";
 
 /** Pages that will show sample data (R2–R6) carry the sample banner from now on. */
 const sample = { sample: true } satisfies PageHandle;
 
 /**
  * Every page of the site, by address, inside the shared frame (`Layout`). Each placeholder is
- * replaced by its real page in R4–R7 (Home arrived in R2, the Record in R3); the addresses stay. `*` catches every other address.
+ * replaced by its real page in R4–R7 (Home arrived in R2, the Record in R3, Withheld in R4); the addresses stay. `*` catches every other address.
  */
 export const routes: RouteObject[] = [
   {
@@ -37,22 +39,12 @@ export const routes: RouteObject[] = [
       {
         path: "withheld",
         handle: sample,
-        element: (
-          <Placeholder
-            title="Withheld"
-            line="Military and humanitarian support for Ukraine that was approved or paid for, and then held back."
-          />
-        ),
+        element: <Withheld />,
       },
       {
         path: "withheld/:id",
         handle: sample,
-        element: (
-          <Placeholder
-            title="Withheld support"
-            line="One hold, with who approved, paid for and holds it, and its sources."
-          />
-        ),
+        element: <HoldPage />,
       },
       {
         path: "voices",

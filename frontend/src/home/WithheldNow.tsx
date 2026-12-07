@@ -1,24 +1,16 @@
 import { useToday } from "../data/clock.tsx";
 import { listHolds, listStrikes } from "../data/data.ts";
 import { ongoing, samePeriod } from "../data/select.ts";
-import { daysBetween, formatCount, formatDate } from "../data/time.ts";
+import { formatCount, formatDate } from "../data/time.ts";
 import type { Hold, Strike } from "../data/types.ts";
 import { useLoad } from "../data/useLoad.ts";
+import { heldDays, heldFor } from "../data/withheld.ts";
 import { HomeSection } from "../ui/HomeSection.tsx";
 import { Loaded } from "../ui/Loaded.tsx";
 
 type Withheld = [Hold[], Strike[]];
 
 const loadWithheld = (): Promise<Withheld> => Promise.all([listHolds(), listStrikes()]);
-
-/**
- * "Held for 214 days"; "Held for 1 day"; "Held since today" on the day it began. Holds dated
- * after today never get here (`ongoing` leaves them out).
- */
-export function heldFor(days: number): string {
-  if (days === 0) return "Held since today";
-  return days === 1 ? "Held for 1 day" : `Held for ${formatCount(days)} days`;
-}
 
 /**
  * One hold, on the card surface without its hover (a row, not a link). From `sm` up the row has
@@ -34,7 +26,7 @@ function HoldRow({ hold, today }: { hold: Hold; today: string }) {
           Held by {hold.heldBy} since {formatDate(hold.heldSince)}
         </p>
       </div>
-      <p className="font-serif text-2xl font-bold text-loss">{heldFor(daysBetween(hold.heldSince, today))}</p>
+      <p className="font-serif text-2xl font-bold text-loss">{heldFor(heldDays(hold, today))}</p>
     </li>
   );
 }

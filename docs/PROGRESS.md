@@ -3,6 +3,8 @@
 Two lines per session, newest first: what was done, what is next.
 
 ## 2026-12-06
+- Done: R4 Withheld and a hold page (branch r4-withheld): ongoing and released holds with day counts on one column; hold pages with facts, sources and a timeline of the Record's two-source strikes (dots and a list); The Record's year pills in Inter.
+- Next: the architect checks /withheld and two hold pages in both themes, then the primary user merges r4-withheld; then R5 (Public Voices).
 - Done: R3 The Record and a strike page (branch r3-record): filter and year pills from data, kept in the URL; strike pages with sources and the one-source note; Home counter footnotes on two lines.
 - Next: the architect checks /record and a strike page in both themes, then the primary user merges r3-record; then R4 (Withheld).
 - Done: R2 Home with the sample-data layer (branch r2-home): fixtures in src/fixtures/, checked data layer in src/data/, five Home sections, "Data as of" in the footer.

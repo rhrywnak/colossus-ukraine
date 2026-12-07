@@ -40,6 +40,11 @@ export async function listHolds(load: Loader = loadSample): Promise<Hold[]> {
   return checkList((await load()).holds, "holds", checkHold);
 }
 
+/** One hold by its id, or `null` when there is none. */
+export async function getHold(id: string, load: Loader = loadSample): Promise<Hold | null> {
+  return (await listHolds(load)).find((hold) => hold.id === id) ?? null;
+}
+
 export async function listVoices(load: Loader = loadSample): Promise<Voice[]> {
   const raw = await load();
   const { role } = checkCategories(raw.categories);

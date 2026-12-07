@@ -15,6 +15,8 @@ const PATHS = [
   "/record/S-2026-0101-01",
   "/withheld",
   "/withheld/H-01",
+  "/withheld/H-02",
+  "/withheld/H-99",
   "/voices",
   "/voices/example-one",
   "/story",
@@ -43,6 +45,9 @@ describe("accessibility (axe)", () => {
       // The Record's list, and a strike page's sources (or its not-found page).
       if (path.startsWith("/record?") || path === "/record") await screen.findByRole("status");
       if (path.startsWith("/record/")) await screen.findByText(/^(Sources|Go to the home page)$/);
+      // Withheld's lists, and a hold page's sources (or its not-found page).
+      if (path === "/withheld") await screen.findByRole("status");
+      if (path.startsWith("/withheld/")) await screen.findByText(/^(Sources|Go to the home page)$/);
       expect(await violations()).toEqual([]);
     });
   }

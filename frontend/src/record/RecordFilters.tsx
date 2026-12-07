@@ -11,13 +11,13 @@ const OFF = "border-hairline bg-card text-text hover:border-accent";
 const ON = "border-accent bg-accent text-card";
 
 /** One pill: a link to its choice, marked `aria-current` (and filled) when it is the one shown. */
-function Pill({ to, current, mono = false, label }: { to: string; current: boolean; mono?: boolean; label: string }) {
+function Pill({ to, current, label }: { to: string; current: boolean; label: string }) {
   return (
     <li>
       <Link
         to={to === "" ? "/record" : `/record${to}`}
         aria-current={current ? "true" : undefined}
-        className={`${PILL} ${current ? ON : OFF} ${mono ? "font-mono" : ""}`}
+        className={`${PILL} ${current ? ON : OFF}`}
       >
         {label}
       </Link>
@@ -61,7 +61,7 @@ export function RecordFilters({
         <ul className={row}>
           <Pill to={recordSearch(filterKey, null)} current={query.year === null} label="All years" />
           {years.map((year) => (
-            <Pill key={year} to={recordSearch(filterKey, year)} current={query.year === year} mono label={year} />
+            <Pill key={year} to={recordSearch(filterKey, year)} current={query.year === year} label={year} />
           ))}
         </ul>
       </div>

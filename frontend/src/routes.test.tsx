@@ -18,7 +18,7 @@ const NAV = [
 const PAGES = [
   ...NAV.map(({ path, heading }) => ({ path, heading })),
   { path: "/record/S-2026-1128-01", heading: "Sample Town D, 28 November 2026" },
-  { path: "/withheld/H-01", heading: "Withheld support" },
+  { path: "/withheld/H-01", heading: "Sample artillery shells" },
   { path: "/voices/example-one", heading: "Public voice" },
 ];
 
