@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { dataAsOf, getStrike, listCounters, listHolds, listStatements, listStrikes, listVoices } from "./data.ts";
+import {
+  dataAsOf,
+  getStrike,
+  getVoice,
+  listCounters,
+  listHolds,
+  listStatements,
+  listStrikes,
+  listVoiceFilters,
+  listVoices,
+} from "./data.ts";
 import { loadSample, type RawSet } from "./sample.ts";
 import { confirmed } from "./select.ts";
 
@@ -68,7 +78,42 @@ describe("getStrike", () => {
   });
 });
 
+describe("getVoice and listVoiceFilters", () => {
+  it("finds a voice by slug, or answers null", async () => {
+    expect((await getVoice("minister-example-two"))?.reply).toMatch(/^Sample reply:/);
+    expect(await getVoice("nobody")).toBeNull();
+  });
+
+  it("gives the 6 roles and 7 statement categories in the data's order", async () => {
+    const { roles, categories } = await listVoiceFilters();
+    expect(roles.map((r) => r.key)).toEqual(["official", "legislator", "academic", "analyst", "commentator", "advocate"]);
+    expect(categories).toHaveLength(7);
+    expect(categories.at(0)?.label).toBe("Calls for Ukraine to give up land");
+  });
+
+  it("has exactly one sample reply", async () => {
+    expect((await listVoices()).filter((v) => v.reply !== "").map((v) => v.slug)).toEqual(["minister-example-two"]);
+  });
+});
+
 describe("a bad record is an error, not a broken page", () => {
+  it.each([undefined, ""])("refuses a statement whose archive link is %o (review D8)", async (archiveUrl) => {
+    const statements = [
+      {
+        id: "ST-01",
+        voice: "senator-example-one",
+        date: "2024-03-02",
+        quote: "A test quote.",
+        where: "Example News interview",
+        url: "https://example.org/statements/st-01",
+        archiveUrl,
+        category: "give-up-land",
+        sample: true,
+      },
+    ];
+    await expect(listStatements(withChange({ statements }))).rejects.toThrow("statement ST-01: archiveUrl");
+  });
+
   it("refuses a list that is not a list", async () => {
     await expect(listHolds(withChange({ holds: {} }))).rejects.toThrow("the holds are not a list");
   });

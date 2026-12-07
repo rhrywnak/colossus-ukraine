@@ -18,6 +18,10 @@ const PATHS = [
   "/withheld/H-02",
   "/withheld/H-99",
   "/voices",
+  "/voices?category=denies-attacks",
+  "/voices?role=official&category=not-a-nation",
+  "/voices/example-host-three",
+  "/voices/minister-example-two",
   "/voices/example-one",
   "/story",
   "/about",
@@ -48,6 +52,9 @@ describe("accessibility (axe)", () => {
       // Withheld's lists, and a hold page's sources (or its not-found page).
       if (path === "/withheld") await screen.findByRole("status");
       if (path.startsWith("/withheld/")) await screen.findByText(/^(Sources|Go to the home page)$/);
+      // Public Voices' list, and a person page's statements (or its not-found page).
+      if (path.startsWith("/voices?") || path === "/voices") await screen.findByRole("status");
+      if (path.startsWith("/voices/")) await screen.findByText(/^(Statements|Go to the home page)$/);
       expect(await violations()).toEqual([]);
     });
   }

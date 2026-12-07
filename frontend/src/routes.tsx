@@ -7,6 +7,8 @@ import { NotFound } from "./pages/NotFound.tsx";
 import { Placeholder } from "./pages/Placeholder.tsx";
 import { Record } from "./record/Record.tsx";
 import { StrikePage } from "./record/StrikePage.tsx";
+import { PersonPage } from "./voices/PersonPage.tsx";
+import { Voices } from "./voices/Voices.tsx";
 import { HoldPage } from "./withheld/HoldPage.tsx";
 import { Withheld } from "./withheld/Withheld.tsx";
 
@@ -15,7 +17,7 @@ const sample = { sample: true } satisfies PageHandle;
 
 /**
  * Every page of the site, by address, inside the shared frame (`Layout`). Each placeholder is
- * replaced by its real page in R4–R7 (Home arrived in R2, the Record in R3, Withheld in R4); the addresses stay. `*` catches every other address.
+ * replaced by its real page in R6–R7 (Home arrived in R2, the Record in R3, Withheld in R4, Public Voices in R5); the addresses stay. `*` catches every other address.
  */
 export const routes: RouteObject[] = [
   {
@@ -49,22 +51,12 @@ export const routes: RouteObject[] = [
       {
         path: "voices",
         handle: sample,
-        element: (
-          <Placeholder
-            title="Public Voices"
-            line="Public figures who call for Ukraine's surrender or repeat Kremlin claims, in their own words."
-          />
-        ),
+        element: <Voices />,
       },
       {
         path: "voices/:slug",
         handle: sample,
-        element: (
-          <Placeholder
-            title="Public voice"
-            line="One person's public statements, word for word, each dated and linked."
-          />
-        ),
+        element: <PersonPage />,
       },
       {
         path: "story",

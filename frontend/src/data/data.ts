@@ -10,7 +10,7 @@ import {
   checkVoice,
 } from "./check.ts";
 import { loadSample, type Loader } from "./sample.ts";
-import type { Counter, DataDate, Hold, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
+import type { Category, Counter, DataDate, Hold, Statement, Strike, StrikeFilter, Voice } from "./types.ts";
 
 /**
  * The site's data, by the names the real API calls will have (`listStrikes()`,
@@ -49,6 +49,19 @@ export async function listVoices(load: Loader = loadSample): Promise<Voice[]> {
   const raw = await load();
   const { role } = checkCategories(raw.categories);
   return checkList(raw.voices, "public voices", (item) => checkVoice(item, role));
+}
+
+/** One public voice by its slug, or `null` when there is none. */
+export async function getVoice(slug: string, load: Loader = loadSample): Promise<Voice | null> {
+  return (await listVoices(load)).find((voice) => voice.slug === slug) ?? null;
+}
+
+/** What Public Voices' pills offer after "All": the roles and the statement categories, in the data's order. */
+export async function listVoiceFilters(
+  load: Loader = loadSample,
+): Promise<{ roles: Category[]; categories: Category[] }> {
+  const { role, statement } = checkCategories((await load()).categories);
+  return { roles: role, categories: statement };
 }
 
 /** Every statement, each joined to the voice who made it. */

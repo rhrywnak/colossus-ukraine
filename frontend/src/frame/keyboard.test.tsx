@@ -13,7 +13,7 @@ function focusedName(): string {
 describe("keyboard alone", () => {
   it("reaches the frame's links and the theme switch, in reading order", async () => {
     // A page with no links of its own, so the frame's stops run straight into the footer's.
-    const { user } = renderAt("/voices");
+    const { user } = renderAt("/story");
     const order: string[] = [];
     for (let i = 0; i < 12; i += 1) {
       await user.tab();
@@ -69,6 +69,36 @@ describe("keyboard alone on Home", () => {
       if (document.activeElement) reached.push(document.activeElement);
     }
     expect(reached).toEqual(everyStop);
+  });
+});
+
+/** Tabs through the whole page and returns what was focused, in order. */
+async function tabThrough(user: ReturnType<typeof renderAt>["user"], stops: number): Promise<Element[]> {
+  const reached: Element[] = [];
+  for (let i = 0; i < stops; i += 1) {
+    await user.tab();
+    if (document.activeElement) reached.push(document.activeElement);
+  }
+  return reached;
+}
+
+describe("keyboard alone on Public Voices", () => {
+  it("reaches every pill, card and link on /voices, in reading order", async () => {
+    const { user } = renderAt("/voices");
+    await screen.findByRole("status");
+    const everyStop = [...document.querySelectorAll("a[href], button")];
+    // 9 frame stops, the note's link, 7 + 4 + 8 pills, 8 cards, 3 footer links.
+    expect(everyStop).toHaveLength(40);
+    expect(await tabThrough(user, everyStop.length)).toEqual(everyStop);
+  });
+
+  it("reaches every link on a person page, in reading order", async () => {
+    const { user } = renderAt("/voices/example-host-three");
+    await screen.findByRole("heading", { level: 2, name: "Statements" });
+    const everyStop = [...document.querySelectorAll("a[href], button")];
+    // 9 frame stops, the back link, the note's link, 4 × 2 statement links, "Report it", 3 footer links.
+    expect(everyStop).toHaveLength(23);
+    expect(await tabThrough(user, everyStop.length)).toEqual(everyStop);
   });
 });
 

@@ -19,7 +19,7 @@ const PAGES = [
   ...NAV.map(({ path, heading }) => ({ path, heading })),
   { path: "/record/S-2026-1128-01", heading: "Sample Town D, 28 November 2026" },
   { path: "/withheld/H-01", heading: "Sample artillery shells" },
-  { path: "/voices/example-one", heading: "Public voice" },
+  { path: "/voices/senator-example-one", heading: "Senator Example One" },
 ];
 
 const BANNER = /Every name, place and number on this page is invented for design/;

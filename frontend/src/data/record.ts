@@ -1,3 +1,4 @@
+import { backTo } from "./back.ts";
 import { newest } from "./select.ts";
 import type { Strike, StrikeFilter } from "./types.ts";
 
@@ -60,15 +61,10 @@ export function recordList(strikes: Strike[], { filter, year }: RecordQuery): St
 
 /**
  * Where "Back to the Record" goes: `/record` with the search the reader came from, which the
- * Record's card links carry in the router's state (review D4: strike URLs stay plain). The state
- * comes from the browser's history, so it is checked: anything but a search string is ignored.
+ * Record's card links carry in the router's state (review D4: strike URLs stay plain).
  */
 export function backToRecord(state: unknown): string {
-  const search =
-    typeof state === "object" && state !== null && "search" in state && typeof state.search === "string"
-      ? state.search
-      : "";
-  return search.startsWith("?") ? `/record${search}` : "/record";
+  return backTo("/record", state);
 }
 
 /** "Showing 12 strikes", "Showing 1 strike". */

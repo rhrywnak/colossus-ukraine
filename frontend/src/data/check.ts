@@ -192,7 +192,8 @@ export function checkStatement(raw: unknown, categories: Category[], voices: Voi
     quote: f.text("quote"),
     where: f.text("where"),
     url: f.url("url"),
-    archiveUrl: f.optionalUrl("archiveUrl"),
+    // Required: a statement is shown only with its original link and an archived copy (CLAUDE.md).
+    archiveUrl: f.url("archiveUrl"),
     category: f.category("category", categories),
     sample: f.flag("sample"),
   };

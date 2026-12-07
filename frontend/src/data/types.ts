@@ -89,7 +89,8 @@ export interface Statement {
   quote: string;
   where: string;
   url: string;
-  archiveUrl?: string;
+  /** Required: a statement without an archived copy is refused as a data error. */
+  archiveUrl: string;
   category: Category;
   sample: boolean;
 }

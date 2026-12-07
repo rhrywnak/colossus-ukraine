@@ -3,6 +3,8 @@
 Two lines per session, newest first: what was done, what is next.
 
 ## 2026-12-06
+- Done: R5 Public Voices and a person page (branch r5-voices): role, country and category pills kept in the URL; person cards in lined-up rows; person pages with right of reply, the no-motives note and every statement with source and archive links; statements now require an archived copy.
+- Next: the architect checks /voices and two person pages in both themes, then the primary user merges r5-voices; then R6 (The Changing Story), which adds "Echoes the claim".
 - Done: R4 Withheld and a hold page (branch r4-withheld): ongoing and released holds with day counts on one column; hold pages with facts, sources and a timeline of the Record's two-source strikes (dots and a list); The Record's year pills in Inter.
 - Next: the architect checks /withheld and two hold pages in both themes, then the primary user merges r4-withheld; then R5 (Public Voices).
 - Done: R3 The Record and a strike page (branch r3-record): filter and year pills from data, kept in the URL; strike pages with sources and the one-source note; Home counter footnotes on two lines.
